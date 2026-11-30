@@ -187,3 +187,16 @@ ficar vazios. A presença de uma chave nunca autoriza uma cobrança. Não altern
 Por solicitação atual do autor, `tools/vimeo_publish.py` envia somente as referências públicas selecionadas em `web/modelos-edicao/publication.json` para a pasta **Cortez** da conta autenticada. `VIMEO_ACCESS_TOKEN` é privado; também é aceito em `.factory/secrets/vimeo-access-token`, com acesso local restrito. Nunca incluir chave, client secret, link TUS ou recibo privado em Git, logs, painel ou prompts. Não se precisa do client secret para usar o token autenticado.
 
 Prévia não lê credenciais nem envia arquivos. Upload exige pedido explícito do autor e checagem da cota disponível; não contratar plano. O recibo permite retomar blocos e conciliar um upload antes de repetir. O painel recebe somente o ID e o hash de exibição de vídeos já processados. As instalações dos usuários não recebem a chave do autor: a edição usa o cache local verificado do GitHub, conforme `workflows/CACHE_FORMAT_REFERENCES.md`. Não carregar mídia privada de trabalhos nem reorganizar vídeos alheios à seleção Cortez.
+
+## Clonar a voz da pessoa e deixá-la realista (aprendizado da leva 2, 29/11/2026)
+- Clonar: `POST /v1/voices/add` (clone instantâneo) com amostras limpas da própria pessoa, só para clonar (a amostra não entra no
+  vídeo). Guardar o `voice_id`. A pessoa precisa pedir e ser a dona da voz.
+- Modelo importa mais que qualquer ajuste: com a mesma voz clonada, `eleven_multilingual_v2` soou artificial e `eleven_v4`
+  (`narrate.py speak --provider elevenlabs --model eleven_v4 --voice ID --accept-paid`) foi aprovado como "muito bom".
+  Gerar o primeiro vídeo com v4 e só depois repetir nos demais. Tags de emoção (`[confident]`) funcionam no v3 e não são faladas.
+- OpenRouter NÃO serve para voz clonada: os modelos ElevenLabs de lá recusam o `voice_id` da conta da pessoa ("Unknown voice");
+  MiniMax speech-2.8-hd não tem clonagem por amostra lá (404). Fish Audio aceita áudio de referência, mas ficou atrás do
+  ElevenLabs v4. Para voz clonada, chamar o ElevenLabs direto.
+- Melhor ainda (não testado): Professional Voice Clone (30 min a 3 h de áudio limpo).
+- Trocar só a narração de um vídeo pronto: gerar `-v2.wav` + `.words.json`, reajustar as âncoras de cena às palavras novas, manter a
+  cadeia de voz (−16 LUFS), final −14 LUFS e a trilha ≈20 dB abaixo. Guardar a V1 ao lado. Cada geração é paga: só com o sim atual.
