@@ -46,8 +46,8 @@ def allowed(name):
   return name[len('@surface/'):] in SURFACE_FILES
  if name in JOB_FILES:return True
  if name.startswith(PROTECTED) or any(x in name for x in ('.sqlite','.env','.local.json','CHAVES DAS INTEGRAÇÕES')):return False
- if name.startswith(('.agents/skills/','.claude/agents/','.claude/skills/','.codex/agents/')):return True
- if name in ('.gitignore','.claude/settings.json','.codex/config.toml'):return True
+ if name.startswith(('.agents/skills/','.claude/agents/','.claude/skills/','.codex/agents/','.opencode/agents/','.opencode/commands/')):return True
+ if name in ('.gitignore','.claude/settings.json','.codex/config.toml','.opencode/opencode.jsonc'):return True
  if name.startswith(('tools/','method/','workflows/','patterns/','motion/','studio/','adapters/','examples/','visual/','assets/','config/','memory/','tests/')):return not any(p in ('node_modules','.venv','__pycache__') for p in name.split('/'))
  return '/' not in name and Path(name).suffix.lower() in ('.md','.json','.txt','.py') and not name.startswith('.') or name=='VERSION'
 
@@ -55,7 +55,7 @@ def allowed(name):
 def target_path(engine,surface,name):
  safe_relative(name)
  if name.startswith('@surface/'):base=surface;name=name[len('@surface/'):]
- elif name=='.gitignore' or name.startswith(('.agents/','.claude/','.codex/')):base=surface
+ elif name=='.gitignore' or name.startswith(('.agents/','.claude/','.codex/','.opencode/')):base=surface
  else:base=engine
  target=base/name
  if not target.resolve().is_relative_to(base.resolve()) or any(p.is_symlink() for p in (target,*target.parents) if p!=base and p.is_relative_to(base)):raise ValueError('Atalho ou caminho escapando da instalação.')
