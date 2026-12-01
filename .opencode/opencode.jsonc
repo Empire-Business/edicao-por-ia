@@ -1,0 +1,24 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // ---------------------------------------------------------------------------
+  // Cortez no OpenCode — rodízio com modelos alternativos
+  //
+  // Quem edita no Claude Code não é afetado: este arquivo só é lido quando a
+  // pasta é aberta no OpenCode.
+  //
+  // Antes de confiar no rodízio, confira o que a SUA conta oferece:
+  //   opencode models
+  // O Cortez não troca de provedor sozinho, não usa serviço pago sem o seu sim
+  // e nunca presume que um modelo existe só porque está escrito aqui.
+  // ---------------------------------------------------------------------------
+
+  // Modelo do agente principal (o "build" do OpenCode).
+  // Sem OpenRouter? Troque por "opencode-go/deepseek-v4.1-flash" ou pelo
+  // modelo que a sua conta já usa.
+  "model": "openrouter/deepseek/deepseek-v4.1-flash-1017"
+
+  // Os três revisores ficam em .opencode/agents/ e cada um já traz o seu
+  // modelo. O agente principal monta e renderiza; os revisores só leem e
+  // apontam. Ver "99 - Sistema/workflows/OPENCODE.md".
+}

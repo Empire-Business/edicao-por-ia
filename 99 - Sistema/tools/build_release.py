@@ -39,13 +39,17 @@ def build(root):
   p=surface/name
   if p.is_file() and not p.is_symlink():files['@surface/'+name]=hashlib.sha256(p.read_bytes()).hexdigest()
  # Native skills/role prompts are code; user settings/auth never enter a release.
- for directory in ('.agents/skills','.claude/skills','.claude/agents','.codex/agents'):
+ for directory in ('.agents/skills','.claude/skills','.claude/agents','.codex/agents','.opencode/agents'):
   base=surface/directory
   if base.exists():
    for p in base.rglob('*'):
     if p.is_file() and not p.is_symlink() and p.suffix in ('.md','.toml','.json'):
      name=p.relative_to(surface).as_posix()
      if allowed(name):files[name]=hashlib.sha256(p.read_bytes()).hexdigest()
+ # OpenCode project config: the model bindings travel with the code (local edits survive updates).
+ opencode=surface/'.opencode/opencode.jsonc'
+ if opencode.is_file() and not opencode.is_symlink() and allowed('.opencode/opencode.jsonc'):
+  files['.opencode/opencode.jsonc']=hashlib.sha256(opencode.read_bytes()).hexdigest()
 
  # Only the author-reviewed immutable reference index may enter a release.
  optional={}
