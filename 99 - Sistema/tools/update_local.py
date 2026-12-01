@@ -46,7 +46,7 @@ def allowed(name):
   return name[len('@surface/'):] in SURFACE_FILES
  if name in JOB_FILES:return True
  if name.startswith(PROTECTED) or any(x in name for x in ('.sqlite','.env','.local.json','CHAVES DAS INTEGRAÇÕES')):return False
- if name.startswith(('.agents/skills/','.claude/agents/','.claude/skills/','.codex/agents/','.opencode/agents/')):return True
+ if name.startswith(('.agents/skills/','.claude/agents/','.claude/skills/','.codex/agents/','.opencode/agents/','.opencode/commands/')):return True
  if name in ('.gitignore','.claude/settings.json','.codex/config.toml','.opencode/opencode.jsonc'):return True
  if name.startswith(('tools/','method/','workflows/','patterns/','motion/','studio/','adapters/','examples/','visual/','assets/','config/','memory/','tests/')):return not any(p in ('node_modules','.venv','__pycache__') for p in name.split('/'))
  return '/' not in name and Path(name).suffix.lower() in ('.md','.json','.txt','.py') and not name.startswith('.') or name=='VERSION'

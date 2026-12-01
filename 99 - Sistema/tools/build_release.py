@@ -39,7 +39,7 @@ def build(root):
   p=surface/name
   if p.is_file() and not p.is_symlink():files['@surface/'+name]=hashlib.sha256(p.read_bytes()).hexdigest()
  # Native skills/role prompts are code; user settings/auth never enter a release.
- for directory in ('.agents/skills','.claude/skills','.claude/agents','.codex/agents','.opencode/agents'):
+ for directory in ('.agents/skills','.claude/skills','.claude/agents','.codex/agents','.opencode/agents','.opencode/commands'):
   base=surface/directory
   if base.exists():
    for p in base.rglob('*'):

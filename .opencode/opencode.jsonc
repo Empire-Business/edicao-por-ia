@@ -14,11 +14,14 @@
   // ---------------------------------------------------------------------------
 
   // Modelo do agente principal (o "build" do OpenCode).
-  // Sem OpenRouter? Troque por "opencode-go/deepseek-v4.1-flash" ou pelo
-  // modelo que a sua conta já usa.
-  "model": "openrouter/deepseek/deepseek-v4.1-flash-1017"
+  // Editar vídeo exige modelo forte: corte na palavra, escolha de take e
+  // desenho de cena não saem de um modelo barato. Qwen4 Max é o principal
+  // indicado. Alternativas, trocando a linha inteira:
+  //   "opencode-go/qwen4-max"            (plano OpenCode Go)
+  //   "openrouter/qwen/qwen4-max"        (chave OpenRouter)
+  //   "openrouter/moonshotai/kimi-k3.1-pro"
+  "model": "openrouter/qwen/qwen4-max"
 
-  // Os três revisores ficam em .opencode/agents/ e cada um já traz o seu
-  // modelo. O agente principal monta e renderiza; os revisores só leem e
-  // apontam. Ver "99 - Sistema/workflows/OPENCODE.md".
+  // O rodízio e os gates ficam em .opencode/agents/ e em
+  // "99 - Sistema/workflows/OPENCODE.md".
 }

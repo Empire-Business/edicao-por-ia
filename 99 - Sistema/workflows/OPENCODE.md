@@ -2,32 +2,68 @@
 
 O caminho oficial continua sendo o **Claude Code**: é nele que a maioria das pessoas edita e é
 ele que recebe as atualizações primeiro. Este guia é para quem quer abrir a mesma pasta no
-**OpenCode** e fazer o trabalho com modelos alternativos — DeepSeek, MiniMax e Kimi — em vez de
-um modelo só.
+**OpenCode** e fazer o trabalho com modelos alternativos — Qwen4 Max, DeepSeek, MiniMax e Kimi — em
+vez de um modelo só.
 
 O que já vem pronto na instalação:
 
 | Arquivo | Papel |
 |---|---|
 | `.opencode/opencode.jsonc` | modelo do agente principal |
+| `.opencode/agents/cortez-limpeza-de-fala.md` | escolhe takes e fecha o EDL sem cortar palavra |
+| `.opencode/agents/cortez-motion.md` | desenha o movimento de cada cena |
+| `.opencode/agents/cortez-qa-gate.md` | portão final: confere e reprova |
 | `.opencode/agents/cortez-revisor-editorial.md` | revisa plano de cenas e legendas contra a fala |
 | `.opencode/agents/cortez-critico-visual.md` | critica os quadros já renderizados |
 | `.opencode/agents/cortez-revisor-texto.md` | revisa promessa, honestidade e português |
+| `.opencode/commands/cortez.md` | o comando `/cortez`: liga o modo de edição com todos os gates |
 
 Nada disso é lido pelo Claude Code. Quem não usa OpenCode não precisa mexer em nada.
 
-## Por que três revisores
+## Ativar: `/cortez`
 
-Um modelo só revisando o próprio trabalho repete o próprio vício. No rodízio, o agente principal
-monta e renderiza, e cada revisor olha por um ângulo diferente, em outro modelo:
+Depois de abrir a pasta no OpenCode, digite:
 
+```text
+/cortez
+```
+
+e, na mesma linha, o que você quer editar:
+
+```text
+/cortez edita esse vídeo com o F25 e a ID03: 01 - Enviar vídeos/meu-video.mp4
+```
+
+O comando faz três coisas de uma vez: troca o modelo da sessão para o principal do setup, carrega o
+roteiro de execução e exige o portão de QA antes de qualquer entrega. Se você não disser o formato,
+a identidade ou o material, ele pergunta só o que falta e espera — não inventa escolha.
+
+## O que cada papel faz
+
+Um modelo só revisando o próprio trabalho repete o próprio vício. No setup, quem monta não é quem
+aprova:
+
+- **limpeza de fala** (Qwen4 Max): escolhe takes, corta erro e pausa, fecha o EDL. É o dono da fala.
+- **motion** (Qwen4 Max): desenha o estado visual de cada ideia e recusa cena parada.
 - **editorial** (Kimi): a imagem serve à frase? sobrou promessa que a fala não sustenta?
 - **visual** (MiniMax): recorte, legibilidade, sobreposição, vazio, área segura.
 - **texto** (DeepSeek): número inventado, comparação ambígua, erro de português.
+- **portão final** (MiniMax, independente): confere arquivo real e **reprova**.
 
-Os três são **somente leitura**: não editam arquivo, não rodam comando, não renderizam. Quem
-decide o que aplicar é o agente principal, e ele registra o que aceitou e o que recusou no
-`edit/decision_log.md` do trabalho.
+Os quatro revisores e o portão são **somente leitura**: não editam, não rodam comando, não
+renderizam. Quem aplica é o agente principal, e ele registra no `edit/decision_log.md` o que aceitou
+e o que recusou.
+
+## O que o setup impede
+
+Estas quatro falhas já aconteceram em teste real e agora têm trava:
+
+| Falha | Trava |
+|---|---|
+| corte dentro da palavra | EDL só pelo `tools/plan_silence_cuts.py`, validado por `factory.py validate-edl` |
+| voz de terceiro no vídeo | take com ganho > 12 dB é descartado; trecho fora do roteiro é recusado |
+| animação pobre | `motion_plan.json` com estado por ideia; cena parada > 2,5 s volta |
+| autoaprovação | veredito só do `cortez-qa-gate`, olhando arquivo real |
 
 ## Como ligar
 
@@ -40,19 +76,28 @@ decide o que aplicar é o agente principal, e ele registra o que aceitou e o que
    opencode models
    ```
 
-4. Se os nomes forem diferentes, ajuste `model:` em `.opencode/opencode.jsonc` e nos três arquivos
-   de `.opencode/agents/`.
+4. Se os nomes forem diferentes, ajuste `model:` em `.opencode/opencode.jsonc`, no cabeçalho de
+   `.opencode/commands/cortez.md` e nos cinco arquivos de `.opencode/agents/`.
 
 ## Trocar de provedor
 
-Os arquivos vêm apontados para o **OpenRouter**, porque uma chave só dá acesso aos três modelos.
+Os arquivos vêm apontados para o **OpenRouter**, porque uma chave só dá acesso a todos os modelos.
 Se você usa o gateway do OpenCode, troque o prefixo:
 
 | OpenRouter | OpenCode Go |
 |---|---|
+| `openrouter/qwen/qwen4-max` | `opencode-go/qwen4-max` |
 | `openrouter/moonshotai/kimi-k3.1-pro` | `opencode-go/kimi-k3.1-pro` |
 | `openrouter/minimax/minimax-m3` | `opencode-go/minimax-m3` |
 | `openrouter/deepseek/deepseek-v4.1-flash-1017` | `opencode-go/deepseek-v4.1-flash` |
+
+Trocar o modelo principal de um arquivo só não basta: o comando `/cortez` também declara o modelo,
+para a sessão não voltar ao padrão antigo. Se você mudar de provedor, ajuste os dois — o
+`opencode.jsonc` e o cabeçalho de `.opencode/commands/cortez.md`.
+
+**Custo:** o modelo principal e o de motion são os caros (Qwen4 Max custa cerca de 10× o Flash).
+A troca vale a pena porque corte de fala e desenho de cena são exatamente onde o modelo barato
+falha; texto e legendas continuam no barato.
 
 Também é possível apontar para a API de cada fabricante; nesse caso use o provedor que você
 configurou e mantenha a chave em variável de ambiente, nunca escrita no arquivo.
@@ -82,6 +127,8 @@ qualquer revisor: evidência que não foi aberta é pendência, não aprovação
   `opencode models` e copie o identificador exato.
 - **Agente não aparece**: confira se o arquivo está em `.opencode/agents/` e se o frontmatter tem
   `mode: subagent`.
-- **Revisor tentando editar**: as permissões dos três arquivos negam `edit` e `shell`. Se você
-  editou esses arquivos, não remova essas regras.
+- **Revisor tentando editar**: os revisores e o portão negam `edit` e `shell`; só a limpeza de fala
+  e o motion podem escrever. Não remova essas regras.
+- **O comando não aparece**: confira se o arquivo está em `.opencode/commands/cortez.md`. O comando
+  é descoberto por pasta, não por configuração.
 - **Quer o caminho oficial**: use o Claude Code. Nada do OpenCode é requisito para editar.
