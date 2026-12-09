@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "fps": 30,
+  "duration_frames": 1800,
+  "chunk_frames": 60,
+  "context_frames": 0,
+  "renderer_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "settings_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "layers": [
+    {
+      "id": "video",
+      "kind": "media",
+      "start": 0,
+      "end": 1800,
+      "dependency_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "props": {}
+    },
+    {
+      "id": "caption-1",
+      "kind": "caption",
+      "start": 360,
+      "end": 420,
+      "dependency_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "props": {
+        "text": "Seu próximo criativo começa aqui.",
+        "size_percent": 6,
+        "y_percent": 75,
+        "color": "#ffffff"
+      }
+    },
+    {
+      "id": "caption-2",
+      "kind": "caption",
+      "start": 900,
+      "end": 960,
+      "dependency_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "props": {
+        "text": "Este trecho permanece intacto.",
+        "size_percent": 6,
+        "y_percent": 75,
+        "color": "#ffffff"
+      }
+    }
+  ]
+}
