@@ -1,11 +1,11 @@
 {
   "scope": "author_distributed_stock_only",
-  "catalog_sha256": "d0136f4795b1a24f4e6d542cca67390e8884829aa3d15a51c28d9ffa05a6c7f3",
-  "publication_sha256": "e656be99489f04e26e241b584dd332f18a74157138cfd393147556b10c896ba5",
+  "catalog_sha256": "81896fcfb770dade3d4780e1e6e62e583b3989665c2a0582aff301315c88b1b4",
+  "publication_sha256": "80e4e4620b21bebaedbe03d162c7d6d0f9f6417c66c7d18cb9bc2681ff117c7f",
   "excluded_codes": [],
   "sources": {
-    "config/design-defaults.json": "55c8d7fa24f0c276913a67cfdd5cfcb9849e323127e178e3a236bb179817ff45",
-    "config/reference-library.json": "9011750b778f72c75006bbdb6f1aff3b4344ac4e1f40d87d38c9e8ea9028a996",
+    "config/design-defaults.json": "d03d0ef9d4214819e676ed7bee963ee4983aad363e4cecf7ad77fa4e413a0f96",
+    "config/reference-library.json": "488b3155f49e7c1114e32cc437efbe7b5b01b4128e66c9c2e6192b12ca5ae3ee",
     "tools/format_guides.py": "3bb287fec8d308d9c73f1cd20be5ffd163bd97a86e77ab53066a6feb70805a15",
     "web/modelos-edicao/vimeo.json": "19b0c49d065cca6bd853f8ea521d4acb7f877bf24c1541e6852cdfbd84cbd849"
   },

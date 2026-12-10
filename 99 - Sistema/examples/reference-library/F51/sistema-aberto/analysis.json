@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "format_code": "F51",
+  "format_uid": "official.828555e4b6ae4227942f8144762d5ee3",
+  "example_url": "https://github.com/Empire-Business/edicao-por-ia/blob/main/99%20-%20Sistema/examples/reference-library/F51/sistema-aberto/reference.mp4",
+  "mechanism_details": {
+    "inputs": "A gravação da pessoa explicando em câmera, na horizontal, de preferência em 4K (um roteiro ajuda, mas não é obrigatório). O produto, sistema ou método que ela ensina: acesso a uma cópia de demonstração com dados fictícios, ou as telas e gravações dele. Opcional: telas das ferramentas de terceiros citadas, fotos das pessoas ou agentes chamados pelo nome, os textos dos prompts que devem aparecer para copiar, trilha própria ou licenciada, e logo (só se quiser). A ID visual escolhe cores e fontes.",
+    "mechanism": "Aula longa na horizontal em que a pessoa ensina e a coisa de que ela fala é aberta na tela, peça por peça. O fundo é um palco escuro com uma grade fina. A pessoa começa em tela cheia e, quando uma tela entra, encolhe para uma janela no canto. As telas reais do produto aparecem numa janela flutuante, e uma lente de foco aproxima exatamente o campo, botão ou número que está sendo falado. Cada capítulo abre com um cartão grande e mantém uma etiqueta no canto. Termos novos viram verbetes numerados, como num dicionário, com um contador X de N; números importantes aparecem gigantes, contando; e cada prompt vira um terminal grande com o aviso \"pause para copiar\". A legenda fica o tempo todo, com a palavra principal destacada, efeitos sonoros discretos e música bem abaixo da voz. Nada fica parado por mais de 12 segundos.",
+    "steps": [
+      "Transcrever a gravação, escolher as melhores tomadas e montar tudo na ordem, tirando erros, recomeços, repetições, tosses e pausas sobrando, sem cortar a borda de nenhuma palavra. Conferir frase a frase e ouvir as emendas.",
+      "Limpar a voz e travar o corte antes de começar as animações.",
+      "Dividir a fala em capítulos e listar, para cada trecho, o que precisa aparecer: qual tela do produto, qual área dela, qual termo, número ou prompt.",
+      "Capturar as telas numa cópia de demonstração com dados fictícios, em 4K, marcando as áreas de zoom. Mostrar também as configurações por dentro, inclusive a configuração com ajuda de IA, e as telas reais das ferramentas citadas, sem dados privados.",
+      "Fazer primeiro um trecho de uns 3 minutos (gancho, um capítulo de explicação e um passo com prompt) e mostrar para aprovar o visual.",
+      "Montar o vídeo completo pelo modelo motion/templates/sistema-aberto, com as cores e fontes da ID escolhida, prendendo cada tela, lente e cartão à palavra dita. Mostrar o produto toda vez que ele for citado.",
+      "Colocar a legenda em todo o vídeo, os cartões de capítulo, o contador dos passos e as fotos das pessoas ou agentes citados. Logos de terceiros e logo própria só quando pedidas.",
+      "Mixar a música cerca de 20 dB abaixo da voz, subindo nos cartões de capítulo, com efeitos discretos.",
+      "Conferir antes de entregar: nenhum texto saindo do cartão, nenhum trecho parado por mais de 12 segundos, cortes ouvidos um a um, telas sem dados privados e números e preços conferidos."
+    ],
+    "avoid": "Não falar do produto sem mostrar o produto. Não desenhar uma interface quando a tela real existe. Não usar telas de automação complicadas, que ninguém consegue ler. Não deixar texto cortado ou fora do cartão, palavra cortada pela metade, tosse ou frase recomeçada. Não mostrar dados reais de clientes nem apresentar números de demonstração como resultado. Não deixar a música competir com a voz. Não colocar logo sem pedido. Não herdar a pessoa, o produto, as telas, as fotos, as logos, as cores ou as fontes do exemplo: cores e fontes vêm da ID escolhida."
+  },
+  "references": [
+    {
+      "path": "examples/reference-library/F51/sistema-aberto/reference.mp4",
+      "sha256": "c7922ae0035f0b5026b51769ccc5f3e4535218b360ec138060df3fe67986d396"
+    },
+    {
+      "path": "examples/reference-library/F51/sistema-aberto/capitulo.jpg",
+      "sha256": "ad62aab1ec17a6775c1e0b99968e10a91af8d0873ad26cc6238cdda6c2f2eb5e"
+    },
+    {
+      "path": "examples/reference-library/F51/sistema-aberto/tela.jpg",
+      "sha256": "d3f0f6922040213913761a7c9737741dc9c1de737003a58cc644d9ba9023cec6"
+    },
+    {
+      "path": "examples/reference-library/F51/sistema-aberto/verbete.jpg",
+      "sha256": "d4ae2e5087c24d1ca96960d432fad01de0808797c36e2e0d3fe0212854ab755c"
+    },
+    {
+      "path": "examples/reference-library/F51/sistema-aberto/apresentador.jpg",
+      "sha256": "09bf907b3727f7cafbe95a738ed6b6badf63fe71e78729c1b91395062bdc97c0"
+    },
+    {
+      "path": "examples/reference-library/F51/sistema-aberto/lente.jpg",
+      "sha256": "5efeb75233f126d4972bbcdae180937eca5c89226ab9406054006dd65c9bf782"
+    },
+    {
+      "path": "examples/reference-library/F51/sistema-aberto/prompt.jpg",
+      "sha256": "080ac9b0e0c24a1750618d42b4d957532d23a5639da07b1dbf0982944bb13ef0"
+    }
+  ],
+  "observations": [
+    {
+      "path": "examples/reference-library/F51/sistema-aberto/capitulo.jpg",
+      "sha256": "ad62aab1ec17a6775c1e0b99968e10a91af8d0873ad26cc6238cdda6c2f2eb5e",
+      "at_seconds": 1.5,
+      "caption": "Cartão de capítulo em tela cheia antes de continuar a explicação."
+    },
+    {
+      "path": "examples/reference-library/F51/sistema-aberto/tela.jpg",
+      "sha256": "d3f0f6922040213913761a7c9737741dc9c1de737003a58cc644d9ba9023cec6",
+      "at_seconds": 5.5,
+      "caption": "A tela real do produto entra numa janela flutuante e a pessoa vai para a janela no canto."
+    },
+    {
+      "path": "examples/reference-library/F51/sistema-aberto/verbete.jpg",
+      "sha256": "d4ae2e5087c24d1ca96960d432fad01de0808797c36e2e0d3fe0212854ab755c",
+      "at_seconds": 13.0,
+      "caption": "Termo novo explicado como verbete de dicionário, numerado."
+    },
+    {
+      "path": "examples/reference-library/F51/sistema-aberto/apresentador.jpg",
+      "sha256": "09bf907b3727f7cafbe95a738ed6b6badf63fe71e78729c1b91395062bdc97c0",
+      "at_seconds": 47.2,
+      "caption": "A pessoa em tela cheia, com a legenda e a palavra principal destacada."
+    },
+    {
+      "path": "examples/reference-library/F51/sistema-aberto/lente.jpg",
+      "sha256": "5efeb75233f126d4972bbcdae180937eca5c89226ab9406054006dd65c9bf782",
+      "at_seconds": 51.5,
+      "caption": "A lente de foco aproxima exatamente o elemento que está sendo falado, com uma etiqueta curta."
+    },
+    {
+      "path": "examples/reference-library/F51/sistema-aberto/prompt.jpg",
+      "sha256": "080ac9b0e0c24a1750618d42b4d957532d23a5639da07b1dbf0982944bb13ef0",
+      "at_seconds": 62.0,
+      "caption": "Prompt escrito num terminal grande, para pausar o vídeo e copiar."
+    }
+  ],
+  "template": "motion/templates/sistema-aberto",
+  "source": {
+    "kind": "author_video_excerpt_published_on_request",
+    "requested": "2026-12-10",
+    "original_filename": "completo-v2.mp4",
+    "original_sha256": "28e79db2f1f4381c6a13d33f8220896ff1255172859829c5320c2bb570a726cc",
+    "duration_s": 1068.07,
+    "excerpt_s": [
+      657.4,
+      721.75
+    ],
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "reference_copy_transcoded": true,
+    "reference_copy_note": "Trecho em cópia H.264 leve (limite do GitHub e da galeria); o vídeo completo fica na instalação do autor."
+  },
+  "review": {
+    "date": "2026-12-10",
+    "method": "Quadros reais do trecho, um por componente visível na composição, conferidos em folha de contato.",
+    "auditory_review": false,
+    "artistic_execution_certified": false,
+    "third_party_media": "Telas de um produto do autor com dados fictícios e, conforme o trecho, telas e logos de ferramentas citadas na fala e fotos de agentes do autor, pedidas para aquele vídeo. Não são padrão do formato."
+  }
+}

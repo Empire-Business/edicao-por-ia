@@ -404,6 +404,14 @@
         "sha256": "5ebfed06737184f13924af1cd360e733db215648b7c322ccc97893ec4255c8ad"
       },
       "reference_conflicts": []
+    },
+    "official.828555e4b6ae4227942f8144762d5ee3": {
+      "code": "F51",
+      "primary_reference": {
+        "path": "examples/reference-library/F51/sistema-aberto/reference.mp4",
+        "sha256": "c7922ae0035f0b5026b51769ccc5f3e4535218b360ec138060df3fe67986d396"
+      },
+      "reference_conflicts": []
     }
   }
 }

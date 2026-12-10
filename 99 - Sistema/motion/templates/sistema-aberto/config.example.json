@@ -1,0 +1,23 @@
+{
+  "visual_identity": "ID03",
+  "edl": "edit/edl.json",
+  "words": "analysis/voice-words.json",
+  "voice": "renders/voice.wav",
+  "presenter": "renders/presenter.mp4",
+  "screens": "assets/screens",
+  "recordings": "assets/recordings",
+  "music": "assets/music/trilha.mp3",
+  "logo": null,
+  "series": { "label": "PASSOS", "total": 3 },
+  "prompt_note": "cole no <b>seu assistente de código</b>",
+  "screen_titles": { "01": "produto · visão geral" },
+  "caption_fixes": [["como a transcricao ouviu", "Como se escreve"]],
+  "keywords": ["produto", "passo", "prompt"],
+  "chapters": {
+    "cards": { "id-da-secao": { "k": "etapa 1 de 3", "t": "Título do capítulo", "step": 1 } },
+    "lower_thirds": { "id-da-secao": [[null, "ETAPA 1 DE 3", "Título do capítulo"]] },
+    "steps": ["id-da-secao"]
+  },
+  "brands": {},
+  "people": {}
+}

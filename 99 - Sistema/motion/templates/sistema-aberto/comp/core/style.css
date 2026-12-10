@@ -1,0 +1,70 @@
+/* Sistema Aberto — estilos do mecanismo. Cores e fontes vêm de theme.css (gerado da ID por src/theme.py). */
+@import url("../theme.css");
+* { box-sizing: border-box; margin:0; padding:0; }
+html, body { width:1920px; height:1080px; overflow:hidden; background:var(--night); }
+#root { position:relative; width:1920px; height:1080px; overflow:hidden; font-family:"VFMain", sans-serif; color:var(--paper); }
+.layer { position:absolute; inset:0; }
+.sc { position:absolute; inset:0; }
+/* ---------- stage ---------- */
+#stage { background:var(--night); overflow:hidden; }
+#glow { position:absolute; left:-400px; top:-400px; width:2720px; height:1880px;
+  background: radial-gradient(900px 640px at 35% 32%, rgba(var(--pri-rgb),.30), transparent 70%), radial-gradient(800px 600px at 72% 78%, rgba(var(--lil-rgb),.10), transparent 70%); }
+#grid, #grid2 { position:absolute; left:-200px; top:-200px; width:2320px; height:1480px; }
+#grid { background-image: linear-gradient(rgba(var(--lil-rgb),.055) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--lil-rgb),.055) 1px, transparent 1px); background-size:48px 48px; }
+#grid2 { background-image: linear-gradient(rgba(var(--lil-rgb),.09) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--lil-rgb),.09) 1px, transparent 1px); background-size:192px 192px; }
+#stagefade { position:absolute; inset:0; background: radial-gradient(1300px 900px at 50% 45%, transparent 40%, rgba(var(--night-rgb),.85) 100%); }
+/* ---------- presenter ---------- */
+#pv { position:absolute; overflow:hidden; z-index:20; background:#000; will-change:transform; }
+#pvimg { position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:0 0; }
+#back { z-index:10; } #front { z-index:30; } #hud { z-index:40; pointer-events:none; } #cap { z-index:50; } #cards { z-index:60; }
+#vig { position:absolute; inset:0; z-index:70; pointer-events:none; background: radial-gradient(1500px 1000px at 50% 50%, transparent 62%, rgba(var(--night-rgb),.38) 100%); }
+/* ---------- screen window ---------- */
+.sw { position:absolute; transform-origin:50% 50%; border-radius:18px; overflow:hidden; background:#fff;
+  box-shadow: 0 60px 120px rgba(0,0,0,.6), 0 0 0 1.5px rgba(var(--lil-rgb),.28); }
+.sw.bare { background:transparent; box-shadow: 0 60px 120px rgba(0,0,0,.6), 0 0 0 1.5px rgba(var(--lil-rgb),.22); }
+.sw-bar { height:40px; background:var(--ink); display:flex; align-items:center; gap:9px; padding:0 18px; border-bottom:1px solid rgba(var(--lil-rgb),.16); }
+.sw-bar i { width:12px; height:12px; border-radius:50%; background:var(--ink3); }
+.sw-bar span { margin-left:12px; font-family:"VFMono"; font-size:15px; letter-spacing:.16em; color:var(--mut); text-transform:uppercase; white-space:nowrap; }
+.sw-vp { position:relative; overflow:hidden; background:#fff; }
+.sw.bare .sw-vp { background:var(--night); }
+.sw-cam { position:absolute; left:0; top:0; width:3840px; height:2160px; transform-origin:0 0; }
+.sw-img { position:absolute; left:0; top:0; width:3840px; height:2160px; }
+.sw-extra { position:absolute; inset:0; }
+.sw-spot { position:absolute; border-radius:22px; border:solid var(--lil); opacity:0; box-shadow:0 0 0 9000px rgba(var(--night-rgb),.62); }
+.sw-dim { position:absolute; inset:0; background:rgba(var(--night-rgb),.93); opacity:0; }
+.sw-tag { position:absolute; white-space:nowrap; background:var(--lil); color:var(--ink); font-weight:800; font-size:30px; letter-spacing:.02em; padding:10px 20px; border-radius:12px;
+  box-shadow:0 14px 34px rgba(0,0,0,.45); opacity:0; text-transform:uppercase; }
+.sw-tag:after { content:""; position:absolute; left:50%; margin-left:-10px; border:10px solid transparent; }
+.sw-tag.dn:after { top:-19px; border-bottom-color:var(--lil); } .sw-tag.up:after { bottom:-19px; border-top-color:var(--lil); }
+.sw-glow { position:absolute; border-radius:50%; background:radial-gradient(closest-side, rgba(var(--pri-rgb),.45), transparent); }
+/* ---------- type ---------- */
+.mono { font-family:"VFMono"; letter-spacing:.18em; text-transform:uppercase; }
+.kick { font-family:"VFMono"; font-size:26px; letter-spacing:.22em; color:var(--lil); text-transform:uppercase; font-weight:600; }
+.paper { background:var(--paper); color:var(--ink); border-radius:28px; box-shadow:0 50px 110px rgba(0,0,0,.55); }
+.inkcard { background:var(--ink); border:1.5px solid rgba(var(--lil-rgb),.3); border-radius:24px; box-shadow:0 40px 90px rgba(0,0,0,.5); }
+.abs { position:absolute; }
+.nw { white-space:nowrap; }
+/* ---------- hud ---------- */
+#chap { position:absolute; left:52px; top:40px; display:flex; align-items:stretch; height:54px; border-radius:12px; overflow:hidden;
+  background:rgba(var(--night-rgb),.72); box-shadow:0 10px 30px rgba(0,0,0,.35); border:1px solid rgba(var(--lil-rgb),.22); }
+#chap .k { font-family:"VFMono"; font-size:17px; letter-spacing:.2em; color:var(--paper); background:var(--pri); display:flex; align-items:center; padding:0 16px; font-weight:700; white-space:nowrap; }
+#chap .t { font-weight:800; font-size:26px; letter-spacing:.04em; display:flex; align-items:center; padding:0 20px; white-space:nowrap; text-transform:uppercase; }
+#termos { position:absolute; right:52px; top:36px; display:flex; align-items:center; gap:16px; padding:10px 16px 10px 20px; border-radius:12px;
+  background:rgba(var(--night-rgb),.72); border:1px solid rgba(var(--lil-rgb),.22); }
+#termos .lb { font-family:"VFMono"; font-size:15px; letter-spacing:.2em; color:var(--mut); line-height:1.1; }
+#termos .lb b { display:block; font-family:"VFMain"; font-size:30px; letter-spacing:0; color:var(--paper); font-weight:800; }
+/* ---------- captions ---------- */
+#capbox { position:absolute; top:944px; left:0; white-space:nowrap; font-weight:800; font-size:50px; letter-spacing:-.005em; line-height:1;
+  padding:12px 26px 14px; border-radius:16px; background:rgba(var(--night-rgb),.62); text-shadow:0 2px 12px rgba(0,0,0,.5); }
+#capbox span { display:inline-block; margin:0 .13em; } #capbox .k { color:var(--lil); }
+/* ---------- puzzle ---------- */
+svg.pz { overflow:visible; }
+/* ---------- kit ---------- */
+.k-prompt-body p { margin:0 0 .52em; }
+.k-chip { display:flex; align-items:center; gap:16px; height:70px; margin-bottom:12px; padding:0 18px; border-radius:16px; border:2px solid rgba(var(--lil-rgb),.4); background:rgba(var(--ink-rgb),.85); }
+.k-chip b { width:40px; height:40px; border-radius:50%; background:var(--ink3); color:var(--lil); font-size:20px; display:flex; align-items:center; justify-content:center; flex:none; font-family:"VFMono"; }
+.k-chip span { font-weight:800; font-size:34px; text-transform:uppercase; letter-spacing:.01em; white-space:nowrap; }
+.k-stamp { padding:10px 30px; border:7px solid var(--red); border-radius:16px; color:var(--red); background:rgba(255,255,255,.92); font-weight:800; font-size:76px; letter-spacing:.04em; white-space:nowrap; }
+.k-price { width:420px; padding:30px 34px 32px; }
+.k-split-panel { position:relative; border-radius:20px; overflow:hidden; box-shadow:0 50px 110px rgba(0,0,0,.55); }
+#fontwarm { position:absolute; left:-9999px; top:0; opacity:0; }

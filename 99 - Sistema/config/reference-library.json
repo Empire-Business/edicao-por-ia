@@ -3952,6 +3952,89 @@
         }
       ],
       "missing_sources": []
+    },
+    "F51": {
+      "code": "F51",
+      "name": "Sistema Aberto",
+      "uid": "official.828555e4b6ae4227942f8144762d5ee3",
+      "references": [
+        {
+          "path": "examples/reference-library/F51/sistema-aberto/README.md",
+          "kind": "reference_analysis",
+          "sha256": "34446572987a6ce39f99a1c7085ebf42081397afaa52c9061248e37281851854",
+          "bytes": 981,
+          "source_sha256": "28e79db2f1f4381c6a13d33f8220896ff1255172859829c5320c2bb570a726cc"
+        },
+        {
+          "path": "examples/reference-library/F51/sistema-aberto/analysis.json",
+          "kind": "reference_analysis",
+          "sha256": "b7485db33e308d046aba0d0f7044fd226d3e2e7d71bb593a6967daf36eab3980",
+          "bytes": 7968,
+          "source_sha256": "28e79db2f1f4381c6a13d33f8220896ff1255172859829c5320c2bb570a726cc"
+        },
+        {
+          "path": "examples/reference-library/F51/sistema-aberto/apresentador.jpg",
+          "kind": "actual_reference_image",
+          "sha256": "09bf907b3727f7cafbe95a738ed6b6badf63fe71e78729c1b91395062bdc97c0",
+          "bytes": 116010,
+          "source_sha256": "28e79db2f1f4381c6a13d33f8220896ff1255172859829c5320c2bb570a726cc",
+          "caption": "A pessoa em tela cheia, com a legenda e a palavra principal destacada.",
+          "at_seconds": 47.2
+        },
+        {
+          "path": "examples/reference-library/F51/sistema-aberto/capitulo.jpg",
+          "kind": "actual_reference_image",
+          "sha256": "ad62aab1ec17a6775c1e0b99968e10a91af8d0873ad26cc6238cdda6c2f2eb5e",
+          "bytes": 113770,
+          "source_sha256": "28e79db2f1f4381c6a13d33f8220896ff1255172859829c5320c2bb570a726cc",
+          "caption": "Cartão de capítulo em tela cheia antes de continuar a explicação.",
+          "at_seconds": 1.5
+        },
+        {
+          "path": "examples/reference-library/F51/sistema-aberto/lente.jpg",
+          "kind": "actual_reference_image",
+          "sha256": "5efeb75233f126d4972bbcdae180937eca5c89226ab9406054006dd65c9bf782",
+          "bytes": 140223,
+          "source_sha256": "28e79db2f1f4381c6a13d33f8220896ff1255172859829c5320c2bb570a726cc",
+          "caption": "A lente de foco aproxima exatamente o elemento que está sendo falado, com uma etiqueta curta.",
+          "at_seconds": 51.5
+        },
+        {
+          "path": "examples/reference-library/F51/sistema-aberto/prompt.jpg",
+          "kind": "actual_reference_image",
+          "sha256": "080ac9b0e0c24a1750618d42b4d957532d23a5639da07b1dbf0982944bb13ef0",
+          "bytes": 279085,
+          "source_sha256": "28e79db2f1f4381c6a13d33f8220896ff1255172859829c5320c2bb570a726cc",
+          "caption": "Prompt escrito num terminal grande, para pausar o vídeo e copiar.",
+          "at_seconds": 62.0
+        },
+        {
+          "path": "examples/reference-library/F51/sistema-aberto/reference.mp4",
+          "kind": "actual_reference_video",
+          "sha256": "c7922ae0035f0b5026b51769ccc5f3e4535218b360ec138060df3fe67986d396",
+          "bytes": 7954994,
+          "source_sha256": "28e79db2f1f4381c6a13d33f8220896ff1255172859829c5320c2bb570a726cc"
+        },
+        {
+          "path": "examples/reference-library/F51/sistema-aberto/tela.jpg",
+          "kind": "actual_reference_image",
+          "sha256": "d3f0f6922040213913761a7c9737741dc9c1de737003a58cc644d9ba9023cec6",
+          "bytes": 130844,
+          "source_sha256": "28e79db2f1f4381c6a13d33f8220896ff1255172859829c5320c2bb570a726cc",
+          "caption": "A tela real do produto entra numa janela flutuante e a pessoa vai para a janela no canto.",
+          "at_seconds": 5.5
+        },
+        {
+          "path": "examples/reference-library/F51/sistema-aberto/verbete.jpg",
+          "kind": "actual_reference_image",
+          "sha256": "d4ae2e5087c24d1ca96960d432fad01de0808797c36e2e0d3fe0212854ab755c",
+          "bytes": 145753,
+          "source_sha256": "28e79db2f1f4381c6a13d33f8220896ff1255172859829c5320c2bb570a726cc",
+          "caption": "Termo novo explicado como verbete de dicionário, numerado.",
+          "at_seconds": 13.0
+        }
+      ],
+      "missing_sources": []
     }
   },
   "files": {
@@ -4768,6 +4851,15 @@
     "examples/reference-library/F49/celular-de-teste/progress.jpg": "5eb2e7059839568c055e939b69c5bded6831046c32c7528f6f352e2bbbb5dc1c",
     "examples/reference-library/F49/celular-de-teste/reference.mp4": "5ebfed06737184f13924af1cd360e733db215648b7c322ccc97893ec4255c8ad",
     "examples/reference-library/F49/celular-de-teste/stopped.jpg": "ed1c46bd618e2f5bad3f078da1642c53109d498a867af14f8646f87249432a8b",
+    "examples/reference-library/F51/sistema-aberto/README.md": "34446572987a6ce39f99a1c7085ebf42081397afaa52c9061248e37281851854",
+    "examples/reference-library/F51/sistema-aberto/analysis.json": "b7485db33e308d046aba0d0f7044fd226d3e2e7d71bb593a6967daf36eab3980",
+    "examples/reference-library/F51/sistema-aberto/apresentador.jpg": "09bf907b3727f7cafbe95a738ed6b6badf63fe71e78729c1b91395062bdc97c0",
+    "examples/reference-library/F51/sistema-aberto/capitulo.jpg": "ad62aab1ec17a6775c1e0b99968e10a91af8d0873ad26cc6238cdda6c2f2eb5e",
+    "examples/reference-library/F51/sistema-aberto/lente.jpg": "5efeb75233f126d4972bbcdae180937eca5c89226ab9406054006dd65c9bf782",
+    "examples/reference-library/F51/sistema-aberto/prompt.jpg": "080ac9b0e0c24a1750618d42b4d957532d23a5639da07b1dbf0982944bb13ef0",
+    "examples/reference-library/F51/sistema-aberto/reference.mp4": "c7922ae0035f0b5026b51769ccc5f3e4535218b360ec138060df3fe67986d396",
+    "examples/reference-library/F51/sistema-aberto/tela.jpg": "d3f0f6922040213913761a7c9737741dc9c1de737003a58cc644d9ba9023cec6",
+    "examples/reference-library/F51/sistema-aberto/verbete.jpg": "d4ae2e5087c24d1ca96960d432fad01de0808797c36e2e0d3fe0212854ab755c",
     "examples/reference-library/README.md": "3892096a187ac161989cf33137860f92186d37d6f1dd13078bc5e8f837303ca1"
   },
   "retired_generations": {

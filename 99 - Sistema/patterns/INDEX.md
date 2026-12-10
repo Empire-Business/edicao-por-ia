@@ -100,3 +100,4 @@ Novos formatos do catálogo do autor também precisam ser publicados na galeria 
 - `f47-linha-do-tempo-que-se-organiza-v1`: F47 Linha do Tempo que se Organiza, criado pelo autor em 28/11/2026 a partir do criativo real E143 V1. Draft. Código-base da composição em `motion/templates/linha-do-tempo-que-se-organiza`.
 - `f48-pilha-de-versoes-v1`: F48 Pilha de Versões, criado pelo autor em 28/11/2026 a partir do criativo real E144 V1. Draft. Código-base da composição em `motion/templates/pilha-de-versoes`.
 - `f49-celular-de-teste-v1`: F49 Celular de Teste, criado pelo autor em 28/11/2026 a partir do criativo real E145 V1. Draft. Código-base da composição em `motion/templates/celular-de-teste`.
+- `f51-sistema-aberto-v1`: F51 Sistema Aberto, aula longa 16:9 com o produto aberto na tela, criado a pedido do autor em 10/12/2026. Draft. Código-base da composição em `motion/templates/sistema-aberto`.

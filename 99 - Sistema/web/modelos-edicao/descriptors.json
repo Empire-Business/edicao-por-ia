@@ -2279,5 +2279,63 @@
       "criativo",
       "saiba mais"
     ]
+  },
+  "F51": {
+    "category": "products",
+    "categories": [
+      "products",
+      "presenter",
+      "explain"
+    ],
+    "tags": [
+      "Aula longa 16:9",
+      "Telas reais do produto",
+      "Apresentador"
+    ],
+    "use": "Ensinar ou apresentar um produto, sistema ou método num vídeo longo para YouTube em que a pessoa explica e quem assiste vê cada coisa por dentro.",
+    "cameraRequired": true,
+    "hasPersonOnScreen": true,
+    "startingMaterials": [
+      "Gravação da pessoa explicando, na horizontal",
+      "Demonstração do produto ou as telas dele",
+      "Textos dos prompts para copiar (opcional)",
+      "Logo (só se o trabalho pedir)"
+    ],
+    "buildingBlocks": [
+      "Palco escuro com grade fina",
+      "Pessoa que encolhe para o canto",
+      "Janela do produto com lente de foco",
+      "Cartões de capítulo",
+      "Termos como verbete numerado",
+      "Números gigantes",
+      "Prompt para pausar e copiar",
+      "Legenda com palavra destacada"
+    ],
+    "searchTerms": [
+      "youtube",
+      "vídeo longo",
+      "video longo",
+      "horizontal",
+      "16:9",
+      "aula",
+      "tutorial",
+      "passo a passo",
+      "sistema",
+      "software",
+      "saas",
+      "crm",
+      "produto na tela",
+      "tela do produto",
+      "demonstração",
+      "demonstracao",
+      "zoom na tela",
+      "lente",
+      "capítulos",
+      "capitulos",
+      "prompt",
+      "ensinar",
+      "curso",
+      "como montar"
+    ]
   }
 }

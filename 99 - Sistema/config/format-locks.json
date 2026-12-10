@@ -277,6 +277,11 @@
       "code": "F49",
       "definition_sha256": "e8e44c250536d1fb8d02ae96dadfd997df5552bb9e6cbbc0a98faaddd4126a53",
       "pattern_sha256": "05d1889d0f5a74365d0ce10348f8ec8ca0a6b1703a158500dca3808e5ff61722"
+    },
+    "official.828555e4b6ae4227942f8144762d5ee3": {
+      "code": "F51",
+      "definition_sha256": "180134dc56784d50a3d627f0c856a430a230e9183e244145ca97b8c8d3ed1817",
+      "pattern_sha256": "6bd64c1bd74391054a7e49286f4382ebdd8ff483ab87c65d2ddd55cd73265647"
     }
   }
 }

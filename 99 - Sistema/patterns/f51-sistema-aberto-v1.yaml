@@ -1,0 +1,240 @@
+# F51 Sistema Aberto — receita criada a partir de um vídeo longo real aprovado pelo autor (10/12/2026)
+id: f51-sistema-aberto-v1
+version: 1
+status: draft
+format_code: F51
+created: '2026-12-10'
+origin: >-
+  Formato oficial criado a pedido do autor ("gostei muito do estilo de edição, salve como um novo estilo oficial") a partir
+  de um vídeo longo 16:9 em que um apresentador ensina a montar um produto enquanto o produto é aberto na tela. A receita
+  junta o que foi aprovado e as correções que o autor pediu nas revisões. Ainda não foi testada numa edição de outro tema.
+purpose: >-
+  Aula, tutorial ou apresentação longa de um produto, sistema ou método em que o espectador vê por dentro cada coisa que a
+  pessoa explica.
+summary: >-
+  Aula longa 16:9 em que a pessoa ensina e o produto é aberto na tela peça por peça: telas reais com lente de foco, cartões
+  de capítulo, termos explicados como verbete, números gigantes, prompts para pausar e copiar e legenda o tempo todo.
+engine: html_js_seek_chrome
+output:
+  width: 1920
+  height: 1080
+  fps: 30
+  fit: cover
+editorial:
+  target_pace: teaching_dense_but_calm
+  speech_source: recorded_speech (apresentador em câmera; roteiro opcional como guia)
+  content_policy: >-
+    Entra tudo o que ensina, na ordem da gravação. Saem erros, recomeços, repetições, tosses, pigarros e instruções de
+    bastidor. Não encurtar a aula para ficar mais curta.
+  remove_explicit_mistakes: true
+  filler_policy: conservative
+  repeated_takes: keep_best_take_only
+  silence_removal:
+    enabled: true
+    minimum_silence_seconds: 0.30
+    keep_pause_seconds: 0.21
+    word_handle_seconds: 0.07
+    tail_handle_seconds: 0.14
+    minimum_cut_seconds: 0.10
+    trim_edges: true
+    pacing_note: Ritmo de fala em vídeo longo, medido no vídeo aprovado (cerca de 0,14 s depois da fala e 0,07 s antes).
+  retake_check:
+    - Transcrever frase a frase, além da transcrição corrida, porque a corrida esconde recomeços.
+    - Rodar tools/find_hidden_retakes.py na fonte e na voz final.
+    - Retranscrever cada emenda; ouvir o que a transcrição não mostra (tosse, sílaba solta, estalo).
+  word_protection: >-
+    Nunca cortar a borda de uma palavra. A borda é medida pela energia da voz em relação à própria tomada, não só pelo
+    tempo da transcrição.
+  cut_lock: Fechar a voz e a imagem do apresentador antes de animar; gráficos e legendas seguem as palavras do corte final.
+structure:
+  opening: >-
+    Gancho falado com o apresentador em tela cheia e, já nos primeiros segundos, o resultado: as telas do produto entrando
+    enquanto a pessoa promete o que vai ensinar, com cartões numerados da promessa.
+  body: >-
+    Capítulos. Cada um abre com um cartão de capítulo curto (cerca de 2 s sem fala) e mantém uma etiqueta de capítulo no
+    canto. Passo a passo numerado quando o assunto é montar algo, com contador X/N.
+  per_idea:
+    - a pessoa em tela cheia apresenta a ideia
+    - ela vai para a janela no canto e a tela real do produto entra
+    - a lente de foco aproxima o elemento exato que está sendo falado, com etiqueta curta
+    - termo novo vira verbete; número importante vira número gigante; instrução vira cartão de prompt
+    - a pessoa volta em tela cheia para ligar à próxima ideia
+  closing: Recapitulação curta e o pedido final gravado; cartão com logo somente se o trabalho pedir.
+visual:
+  primary_composition: night_stage_presenter_and_product
+  stage: >-
+    Palco escuro (derivado da ID) com grade fina quadriculada e um brilho suave, sempre se movendo devagar. É o fundo de
+    telas, cartões e números.
+  presenter:
+    states:
+      full: Tela cheia, com aproximação alternada a cada corte para esconder a emenda.
+      window: Janela arredondada no canto inferior direito quando uma tela ou cartão entra.
+      hidden: Some apenas sob cartões de capítulo e no encerramento.
+    transition: A pessoa encolhe para a janela de forma contínua (cerca de 0,75 s), nunca por corte seco.
+  product_window:
+    what: Tela real do produto numa janela flutuante com barra de título, leve perspectiva e sombra.
+    focus_lens: >-
+      A câmera dentro da janela viaja até o elemento falado e escurece o resto, com uma etiqueta curta apontando para ele.
+      Uma coisa em foco por vez, na palavra que a cita.
+    recordings: Gravações da tela com o mouse podem tocar dentro da mesma janela quando a ação importa.
+  components:
+    chapter_card: Cartão de capítulo em tela cheia com chamada pequena, título grande e uma linha de apoio ou mapa do passo a passo.
+    lower_third: Etiqueta de capítulo discreta no canto superior esquerdo durante toda a seção.
+    term_card: >-
+      Termo novo como verbete de dicionário (palavra grande, separação de sílabas, definição em frase simples e um desenho),
+      com contador X/N quando há uma série numerada.
+    big_number: Número gigante que conta até o valor no instante em que é dito, com uma legenda do que ele mede.
+    numbered_list: Itens numerados que acendem um por um quando são nomeados.
+    prompt_card: >-
+      Prompt ou instrução como um terminal grande, com o texto completo escrito na tela e um aviso de "pause para copiar".
+      O texto é escrito para ler e copiar, não precisa ser narrado.
+    comparison: Preços ou opções em cartões lado a lado, com fonte e data quando forem de terceiros.
+    side_by_side: Antes e depois lado a lado com recortes de telas reais.
+    connector_flow: Caixas e setas só para ligar peças; nunca no lugar da tela real.
+    headline: Frase grande sobre o apresentador levemente escurecido.
+  rhythm:
+    max_static_seconds: 12
+    rule: Nada fica parado por mais de 12 s; cada mudança tem motivo na fala (nova tela, nova lente, novo item, corte).
+  text_fit: Nenhum texto passa da borda do cartão; o texto diminui para caber e isso é conferido em todos os momentos.
+  determinism: Cada quadro é função do tempo (window.seek(t)); sem relógio real, sem aleatoriedade, sem transição de CSS.
+  safe_areas: Legenda na faixa de baixo; gráficos acima dela e sem cobrir a janela do apresentador.
+  colors_fonts: Vêm só da ID visual escolhida; o formato não define cor nem fonte.
+  forbidden_look:
+    - desenho de interface no lugar de uma tela que existe
+    - diagrama ou tela de automação denso demais para ler
+    - texto cortado ou fora do cartão
+    - efeitos decorativos sem relação com a fala (partículas, neon, glitch, lens flare)
+product_screens:
+  rule: Mostrar o produto toda vez que ele for citado. Quanto mais tela real, melhor.
+  source: >-
+    Telas capturadas de uma cópia local de demonstração do produto, com dados fictícios, em alta resolução (3840×2160), cada
+    uma com um arquivo que nomeia as áreas de zoom. Nunca dados reais de clientes.
+  inside_settings: >-
+    Abrir as configurações por dentro: mostrar onde cada coisa se configura (etapas, regras, agentes, mensagens), inclusive a
+    configuração feita com ajuda de IA quando o produto tiver.
+  keep_simple: >-
+    Preferir a tela simples que a pessoa reconhece. Evitar telas de automação densas; quando o recurso mora dentro de uma
+    configuração, mostrar ele ali dentro.
+  third_party: >-
+    Ferramenta de terceiro citada na fala aparece com a tela real dela, com dados privados trocados ou cobertos e conferida
+    quadro a quadro. Preços e números de terceiros com fonte e data; avisar a pessoa quando a fala e a página divergirem.
+  people: Pessoa, personagem ou agente de IA chamado pelo nome aparece com a foto dele, quando o trabalho fornecer a foto.
+  honesty: Números de uma tela de demonstração nunca são apresentados como resultado real.
+captions:
+  enabled: true
+  mode: always_on
+  style: Frases curtas de uma linha, palavra por palavra acompanhando a fala, com a palavra principal destacada na cor de destaque da ID.
+  max_lines: 1
+  max_chars: 32
+  rule: Só palavras realmente ditas, com nomes próprios e termos corrigidos; nunca sob um cartão de capítulo.
+audio:
+  voice_cleanup: >-
+    Obrigatória. Limpeza local por padrão; isolamento pago só com o sim atual do usuário, por chamada. Compressão suave e voz
+    à frente.
+  music: Trilha própria ou licenciada cerca de 20 dB (LU) abaixo da voz durante a fala; sobe nos cartões de capítulo e no encerramento.
+  sound_effects_policy: Discretos e ligados ao movimento (entrada de janela, tique da lente, pop de item, contagem, carimbo).
+  loudness_target_lufs: -14
+  true_peak_db: -1.5
+branding:
+  logo: >-
+    Nunca automática. Logo própria só se o trabalho pedir e enviar o arquivo; entra nos cartões de capítulo e no encerramento.
+    Sem pedido, os cartões ficam sem logo e o vídeo acaba na última fala.
+  third_party_logos: Logos oficiais de ferramentas citadas só quando o trabalho pedir, no momento em que são ditas ou mostradas.
+insertion_assets:
+  policy: proof-heavy
+  density: high
+  quality_min: Telas em 4K ou pelo menos o dobro da janela em que aparecem; nunca ampliar print pequeno.
+export:
+  container: mp4
+  video_codec: libx264
+  crf: 17
+  audio_codec: aac
+  audio_bitrate: 320k
+tooling:
+  template: motion/templates/sistema-aberto
+  render: node src/render.mjs (quadro a quadro no Chrome) e src/final.py (um comando para o vídeo inteiro)
+delivery:
+  preview_before_final: true
+  pilot_first: Entregar primeiro um trecho de cerca de 3 minutos para aprovar o visual; o vídeo completo vem depois.
+qa:
+  retranscribe_final_voice: required
+  hidden_retakes_check: required
+  word_edges_check: required
+  cough_and_false_start_listening: required
+  background_stem_level: required
+  section_errors: 0
+  text_overflow_check: required (src/render.mjs --check)
+  static_stretch_check_seconds: 12
+  product_mentions_vs_screens: Percorrer a transcrição e conferir que cada menção ao produto tem a tela correspondente.
+  private_data_scan_in_screens: required
+  contact_sheet_every_section: required
+  brand_and_logo_scan: required
+forbidden:
+  - clipped_words
+  - coughs_or_false_starts_left_in
+  - text_overflowing_card
+  - static_stretch_over_12s
+  - drawn_ui_replacing_real_screen
+  - dense_automation_canvas
+  - real_customer_data_on_screen
+  - demo_numbers_presented_as_results
+  - invented_numbers_or_prices
+  - music_masking_speech
+  - automatic_logo_or_signature
+  - fixed_person_brand_or_palette
+  - unrequested_third_party_logo
+design:
+  source: explicit_visual_identity
+  palette_from_format: false
+  fonts_from_format: false
+  logos_enabled: false
+  example_look_note: A pessoa, o produto, as telas, as fotos, as logos, o roxo e as fontes do exemplo pertencem àquele trabalho.
+reference_materials:
+  video: examples/reference-library/F51/sistema-aberto/reference.mp4
+  analysis: examples/reference-library/F51/sistema-aberto/analysis.json
+mechanism_details:
+  inputs: >-
+    A gravação da pessoa explicando em câmera, na horizontal, de preferência em 4K (um roteiro ajuda, mas não é
+    obrigatório). O produto, sistema ou método que ela ensina: acesso a uma cópia de demonstração com dados fictícios, ou as
+    telas e gravações dele. Opcional: telas das ferramentas de terceiros citadas, fotos das pessoas ou agentes chamados pelo
+    nome, os textos dos prompts que devem aparecer para copiar, trilha própria ou licenciada, e logo (só se quiser). A ID
+    visual escolhe cores e fontes.
+  mechanism: >-
+    Aula longa na horizontal em que a pessoa ensina e a coisa de que ela fala é aberta na tela, peça por peça. O fundo é um
+    palco escuro com uma grade fina. A pessoa começa em tela cheia e, quando uma tela entra, encolhe para uma janela no
+    canto. As telas reais do produto aparecem numa janela flutuante, e uma lente de foco aproxima exatamente o campo, botão
+    ou número que está sendo falado. Cada capítulo abre com um cartão grande e mantém uma etiqueta no canto. Termos novos
+    viram verbetes numerados, como num dicionário, com um contador X de N; números importantes aparecem gigantes, contando;
+    e cada prompt vira um terminal grande com o aviso "pause para copiar". A legenda fica o tempo todo, com a palavra
+    principal destacada, efeitos sonoros discretos e música bem abaixo da voz. Nada fica parado por mais de 12 segundos.
+  steps:
+    - >-
+      Transcrever a gravação, escolher as melhores tomadas e montar tudo na ordem, tirando erros, recomeços, repetições,
+      tosses e pausas sobrando, sem cortar a borda de nenhuma palavra. Conferir frase a frase e ouvir as emendas.
+    - Limpar a voz e travar o corte antes de começar as animações.
+    - >-
+      Dividir a fala em capítulos e listar, para cada trecho, o que precisa aparecer: qual tela do produto, qual área dela,
+      qual termo, número ou prompt.
+    - >-
+      Capturar as telas numa cópia de demonstração com dados fictícios, em 4K, marcando as áreas de zoom. Mostrar também as
+      configurações por dentro, inclusive a configuração com ajuda de IA, e as telas reais das ferramentas citadas, sem dados
+      privados.
+    - >-
+      Fazer primeiro um trecho de uns 3 minutos (gancho, um capítulo de explicação e um passo com prompt) e mostrar para
+      aprovar o visual.
+    - >-
+      Montar o vídeo completo pelo modelo motion/templates/sistema-aberto, com as cores e fontes da ID escolhida, prendendo
+      cada tela, lente e cartão à palavra dita. Mostrar o produto toda vez que ele for citado.
+    - >-
+      Colocar a legenda em todo o vídeo, os cartões de capítulo, o contador dos passos e as fotos das pessoas ou agentes
+      citados. Logos de terceiros e logo própria só quando pedidas.
+    - Mixar a música cerca de 20 dB abaixo da voz, subindo nos cartões de capítulo, com efeitos discretos.
+    - >-
+      Conferir antes de entregar: nenhum texto saindo do cartão, nenhum trecho parado por mais de 12 segundos, cortes
+      ouvidos um a um, telas sem dados privados e números e preços conferidos.
+  avoid: >-
+    Não falar do produto sem mostrar o produto. Não desenhar uma interface quando a tela real existe. Não usar telas de
+    automação complicadas, que ninguém consegue ler. Não deixar texto cortado ou fora do cartão, palavra cortada pela metade,
+    tosse ou frase recomeçada. Não mostrar dados reais de clientes nem apresentar números de demonstração como resultado. Não
+    deixar a música competir com a voz. Não colocar logo sem pedido. Não herdar a pessoa, o produto, as telas, as fotos, as
+    logos, as cores ou as fontes do exemplo: cores e fontes vêm da ID escolhida.

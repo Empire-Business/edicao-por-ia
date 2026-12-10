@@ -1386,5 +1386,37 @@
       "sha256": "ca606a8718a98fa6d6bb97673412ac7c13ec810d04592a39b529ac91e15f6090",
       "caption": "Cartão final: \"Manda o vídeo parado. Ele volta pronto.\" e o botão \"Saiba mais\"."
     }
+  ],
+  "F51": [
+    {
+      "path": "examples/reference-library/F51/sistema-aberto/capitulo.jpg",
+      "sha256": "ad62aab1ec17a6775c1e0b99968e10a91af8d0873ad26cc6238cdda6c2f2eb5e",
+      "caption": "Cartão de capítulo em tela cheia antes de continuar a explicação."
+    },
+    {
+      "path": "examples/reference-library/F51/sistema-aberto/tela.jpg",
+      "sha256": "d3f0f6922040213913761a7c9737741dc9c1de737003a58cc644d9ba9023cec6",
+      "caption": "A tela real do produto entra numa janela flutuante e a pessoa vai para a janela no canto."
+    },
+    {
+      "path": "examples/reference-library/F51/sistema-aberto/verbete.jpg",
+      "sha256": "d4ae2e5087c24d1ca96960d432fad01de0808797c36e2e0d3fe0212854ab755c",
+      "caption": "Termo novo explicado como verbete de dicionário, numerado."
+    },
+    {
+      "path": "examples/reference-library/F51/sistema-aberto/apresentador.jpg",
+      "sha256": "09bf907b3727f7cafbe95a738ed6b6badf63fe71e78729c1b91395062bdc97c0",
+      "caption": "A pessoa em tela cheia, com a legenda e a palavra principal destacada."
+    },
+    {
+      "path": "examples/reference-library/F51/sistema-aberto/lente.jpg",
+      "sha256": "5efeb75233f126d4972bbcdae180937eca5c89226ab9406054006dd65c9bf782",
+      "caption": "A lente de foco aproxima exatamente o elemento que está sendo falado, com uma etiqueta curta."
+    },
+    {
+      "path": "examples/reference-library/F51/sistema-aberto/prompt.jpg",
+      "sha256": "080ac9b0e0c24a1750618d42b4d957532d23a5639da07b1dbf0982944bb13ef0",
+      "caption": "Prompt escrito num terminal grande, para pausar o vídeo e copiar."
+    }
   ]
 }

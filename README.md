@@ -65,6 +65,7 @@ A origem ativa é **Empire-Business/edicao-por-ia**, branch **main**, ID **14086
 | F47 | Linha do Tempo que se Organiza |
 | F48 | Pilha de Versões |
 | F49 | Celular de Teste |
+| F51 | Sistema Aberto |
 
 Os códigos e nomes consolidados são preservados. Novos formatos oficiais ocupam o menor número ativo disponível com identidade interna própria; um código reaproveitado não herda a geração retirada. Todo oficial novo também precisa aparecer na galeria com exemplo real.
 
