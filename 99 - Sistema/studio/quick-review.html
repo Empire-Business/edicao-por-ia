@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Cortez — Ajustes rápidos (protótipo)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f1;color:#242321;font:16px system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:28px 18px}h1{font-size:28px;margin:8px 0}p{line-height:1.55;color:#595650}.tag{font-size:13px;letter-spacing:.06em;color:#635193;font-weight:700}.card{background:#fff;border:1px solid #e2dfda;border-radius:18px;padding:20px}.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:18px}.player{position:relative;background:#171717;aspect-ratio:9/16;max-height:540px;max-width:100%;margin:auto;overflow:hidden;border-radius:12px;container-type:inline-size}video{width:100%;height:100%;object-fit:contain}.overlay{position:absolute;left:5%;right:5%;transform:translateY(-50%);text-align:center;font-weight:700;line-height:1.15;white-space:pre-wrap;overflow-wrap:anywhere;text-shadow:0 2px 4px #000;pointer-events:none}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}input,select,textarea,button{font:inherit}select,textarea,input[type=file]{width:100%;padding:10px;border:1px solid #d9d6d0;border-radius:9px;background:#fff}textarea{min-height:100px;resize:vertical}input[type=range]{width:100%}button{border:1px solid #d9d6d0;border-radius:10px;background:#fff;padding:10px 14px;cursor:pointer}button.primary{background:#574280;color:white;border-color:#574280}button:disabled{opacity:.45;cursor:not-allowed}.small{font-size:13px}.status{min-height:2em;color:#574280}.warning{border-left:3px solid #9e7e3e;padding-left:12px}@media(max-width:760px){.grid{grid-template-columns:1fr}.player{max-height:420px}}
+</style></head><body><main><div class="tag">CORTEZ / EXPERIMENTO LOCAL</div><h1>Ajuste seu vídeo</h1><p>Escolha um texto, mude o que quiser e veja a prévia sem gerar outro MP4.</p>
+<p class="small warning">Protótipo para validar a experiência: use um vídeo-base sem legendas incorporadas e o projeto de revisão exportado pelo motor experimental. Não é ainda o editor integrado, não exporta MP4 e não modifica os originais. A prévia usa o vídeo que você selecionar; ela não certifica a montagem final.</p>
+<div class="grid"><section class="card"><label for="media">1. Abra o vídeo-base</label><input type="file" id="media" accept="video/*"><div class="player" id="stage"><video id="video" playsinline></video><div id="overlays"></div></div><div class="controls"><button id="play" disabled>Reproduzir / pausar</button><input id="seek" type="range" min="0" max="1" step=".01" value="0" aria-label="Posição no vídeo" disabled><span id="time">0:00</span></div></section>
+<section class="card"><label for="project">2. Abra os ajustes deste trabalho</label><input type="file" id="project" accept=".json,application/json"><label for="layer">3. Qual texto deseja ajustar?</label><select id="layer" disabled><option>Abra um projeto</option></select><fieldset id="edit" disabled style="border:0;padding:0;margin:0"><label for="text">Texto</label><textarea id="text" maxlength="2000"></textarea><label for="size">Tamanho</label><input id="size" type="range" min="1" max="20"><label for="y">Posição na tela</label><input id="y" type="range" min="0" max="100"><label for="color">Cor</label><input id="color" type="color"></fieldset><div class="controls"><button id="undo" disabled>Desfazer ajuste</button><button class="primary" id="save" disabled>Salvar pedido de ajuste</button></div><p id="status" class="status small" role="status" aria-live="polite">Tudo acontece no navegador. Nenhum arquivo é enviado.</p></section></div></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const video=$("video"); let sourceURL=null, envelope=null, selected=null, draft=null;
+const status=t=>$("status").textContent=t;
+const int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
+const hash=v=>typeof v==="string"&&/^[a-f0-9]{64}$/.test(v);
+const isText=l=>l.kind==="caption"||l.kind==="text";
+function validText(l,p){
+ return typeof l.id==="string"&&/^[A-Za-z0-9_-]{1,80}$/.test(l.id)&&int(l.start,0,p.duration_frames-1)&&int(l.end,l.start+1,p.duration_frames)&&hash(l.dependency_sha256)&&l.props&&typeof l.props.text==="string"&&l.props.text.length<=2000&&int(l.props.size_percent,1,20)&&int(l.props.y_percent,0,100)&&typeof l.props.color==="string"&&/^#[a-fA-F0-9]{6}$/.test(l.props.color);
+}
+function validEnvelope(e){
+ const p=e&&e.project;if(!e||!hash(e.revision)||!p||p.schema_version!==1||!int(p.fps,1,120)||!int(p.duration_frames,1,216000)||!Array.isArray(p.layers)||p.layers.length>20000)throw Error("Projeto de revisão inválido.");
+ const ids=new Set();for(const l of p.layers){if(!l||typeof l.id!=="string"||ids.has(l.id)||!(["caption","text","media","audio","effect"].includes(l.kind))||(isText(l)&&!validText(l,p)))throw Error("Elemento inválido.");ids.add(l.id);}
+}
+function draw(){
+ const out=$("overlays");out.replaceChildren();if(!envelope)return;
+ const frame=Math.floor(video.currentTime*envelope.project.fps);
+ for(const l of envelope.project.layers){if(!isText(l)||frame<l.start||frame>=l.end)continue;const p=l===selected&&draft?draft:l.props;const el=document.createElement("div");el.className="overlay";el.style.top=p.y_percent+"%";el.style.fontSize=p.size_percent+"cqw";el.style.color=p.color;el.textContent=p.text;out.append(el);}
+}
+function choose(id){
+ selected=envelope.project.layers.find(l=>l.id===id&&isText(l))||null;draft=selected?{...selected.props}:null;
+ $("edit").disabled=!draft;$("undo").disabled=!draft;$("save").disabled=!draft;
+ if(!draft){draw();return;}
+ $("text").value=draft.text;$("size").value=draft.size_percent;$("y").value=draft.y_percent;$("color").value=draft.color;
+ if(Number.isFinite(video.duration)){video.pause();video.currentTime=Math.min(video.duration,selected.start/envelope.project.fps);}
+ draw();
+}
+function change(){
+ if(!draft)return;draft={text:$("text").value,size_percent:Number($("size").value),y_percent:Number($("y").value),color:$("color").value};draw();status("Prévia atualizada. Nenhuma renderização foi executada.");
+}
+$("media").addEventListener("change",()=>{const f=$("media").files[0];if(!f)return;if(sourceURL)URL.revokeObjectURL(sourceURL);sourceURL=URL.createObjectURL(f);video.src=sourceURL;});
+video.addEventListener("loadedmetadata",()=>{if(!Number.isFinite(video.duration))return;$("seek").max=video.duration;$("seek").disabled=false;$("play").disabled=false;if(selected)choose(selected.id);draw();});
+video.addEventListener("timeupdate",()=>{$("seek").value=video.currentTime;$("time").textContent=Math.floor(video.currentTime/60)+":"+String(Math.floor(video.currentTime%60)).padStart(2,"0");draw();});
+video.addEventListener("seeked",draw);
+video.addEventListener("error",()=>status("Não foi possível abrir este vídeo no navegador."));
+$("play").onclick=()=>video.paused?video.play().catch(()=>status("Não foi possível reproduzir.")):video.pause();
+$("seek").oninput=()=>{video.currentTime=Number($("seek").value);draw();};
+$("project").addEventListener("change",async()=>{const f=$("project").files[0];if(!f)return;try{if(f.size>8*1024*1024)throw Error("Projeto muito grande.");const e=JSON.parse(await f.text());validEnvelope(e);envelope=e;const select=$("layer");select.replaceChildren();for(const l of e.project.layers.filter(isText)){const opt=document.createElement("option");opt.value=l.id;opt.textContent=(l.start/e.project.fps).toFixed(1)+"s — "+l.props.text.slice(0,70);select.append(opt);}select.disabled=!select.options.length;choose(select.value);status(select.disabled?"Não há textos editáveis neste projeto.":"Selecione um texto para revisar.");}catch(err){envelope=null;selected=null;draft=null;$("layer").replaceChildren();$("layer").disabled=true;$("edit").disabled=true;$("undo").disabled=true;$("save").disabled=true;draw();status(err.message);}});
+$("layer").onchange=()=>{if(draft&&selected&&JSON.stringify(draft)!==JSON.stringify(selected.props)&&!confirm("Descartar o ajuste ainda não salvo?")){$("layer").value=selected.id;return;}choose($("layer").value);};
+for(const id of ["text","size","y","color"])$(id).addEventListener("input",change);
+$("undo").onclick=()=>{if(selected)choose(selected.id);status("Ajuste desfeito.");};
+$("save").onclick=()=>{if(!draft||!selected)return;const changes={};for(const key of Object.keys(draft))if(draft[key]!==selected.props[key])changes[key]=draft[key];if(!Object.keys(changes).length){status("Nenhuma mudança para salvar.");return;}const patch={base_revision:envelope.revision,layer_id:selected.id,changes};const url=URL.createObjectURL(new Blob([JSON.stringify(patch,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="cortez-ajuste.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status("Pedido salvo. A aplicação ao trabalho e o QA ainda precisam ser feitos pelo motor.");};
+window.addEventListener("pagehide",()=>{if(sourceURL)URL.revokeObjectURL(sourceURL);});
+</script></body></html>
