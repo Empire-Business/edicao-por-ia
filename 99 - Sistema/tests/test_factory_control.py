@@ -343,6 +343,8 @@ class SetupTests(Base):
             r=dependency_plan(self.root,'speech',system='Darwin',machine='arm64');self.assertFalse(proc.called);self.assertIn('mlx-whisper',str(r['commands']))
     def test_dependencies_cpu_fallback(self):
         r=dependency_plan(self.root,'speech',system='Linux',machine='x86_64');self.assertIn('faster-whisper',str(r['commands']))
+        self.assertIn('av>=14,<15',str(r['commands']));self.assertIn('--only-binary=av',str(r['commands']))
+        mac=dependency_plan(self.root,'speech',system='Darwin',machine='arm64');self.assertNotIn('av>=14,<15',str(mac['commands']))
     def test_upgrade_keeps_custom_and_private(self):
         source=Path(self.tmp.name)/'new';source.mkdir();(source/'VERSION').write_text('1.6.0');(source/'AGENTS.md').write_text('new router');manifest(source)
         custom=self.root/'patterns/custom.yaml';custom.write_text('mine: true')
