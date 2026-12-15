@@ -410,6 +410,8 @@ Se o vídeo usar os três serviços, a estimativa é US$ 0,60–0,66 por vídeo 
 
 Se o vídeo preservar a voz original, usar uma trilha já licenciada e não exigir isolamento pago, o custo de ElevenLabs pode ser zero. Não chamar TTS, música ou isolamento só porque a API existe.
 
+**Licença comercial e vozes da biblioteca:** a página oficial informa que a licença comercial de música gerada está disponível nos planos Starter ou superiores; o plano gratuito não acessa vozes da Voice Library pela API. O Starter aparece a US$ 6/mês na tabela consultada. Confirmar o plano efetivo da conta antes de gerar música para publicação comercial ou usar vozes da biblioteca.
+
 **Limites e proteções:**
 
 - A página de preços informa Music com limite de duração de 5 minutos. O el_music.py aceita até 600 segundos; corrigir o limite do código para não pedir 10 minutos ao provedor.
