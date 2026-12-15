@@ -172,7 +172,7 @@ A lista abaixo cobre os 90 arquivos Python encontrados. Ferramentas de manutenç
 - **retime_transcript.py:** reposiciona palavras e tempos depois de mudanças na edição.
 - **render_edl.py:** aplica EDL, cortes, trim, escala, crop, zoom, fade, concatenação e exportação.
 - **split_media.py:** divide mídia em partes/trabalhos menores.
-- **score_two_act.py:** avalia estrutura de duas partes.
+- **score_two_act.py:** posiciona a queda musical do ato 1 e a entrada/finalização do ato 2 em momentos definidos da fala, com ducking da música.
 - **reel_variations.py:** cria variações e derivados de Reels.
 - **edit_support.py:** apoio à execução e validação de edição.
 - **caption_cards.py:** prepara cartões visuais de legenda/texto.
@@ -188,7 +188,7 @@ A lista abaixo cobre os 90 arquivos Python encontrados. Ferramentas de manutenç
 - **narrate.py:** narração/TTS por provedores locais ou ElevenLabs usando um voice_id existente.
 - **mix_voice_music.py:** mistura voz e trilha, com ducking/controle de volume.
 - **music_library.py:** biblioteca local de trilhas com licença/origem e confirmação de direitos.
-- **voice_distribution.py:** distribuição e tratamento de faixas de voz.
+- **voice_distribution.py:** baixa e extrai distribuições fixadas, com hosts HTTPS permitidos, limite de tamanho e verificação SHA-256.
 - **prepare_local_audio.py:** prepara o ambiente local de áudio.
 - **prepare_cortez_voice.py:** prepara o pacote Cortez Voz; não prova que o runtime Linux esteja instalado e funcionando.
 
@@ -263,7 +263,7 @@ A lista abaixo cobre os 90 arquivos Python encontrados. Ferramentas de manutenç
 - **build_install_guide.py:** geração do guia de instalação.
 - **build_format_examples.py:** geração de exemplos de formato.
 - **post_update.py:** tarefas posteriores à atualização.
-- **global_skill.py:** instalação/organização de skill global.
+- **global_skill.py:** instala a skill de entrada Cortez para Claude e registra a pasta de trabalho; não integra agentes.chat.
 - **github_access.py:** checagem de acesso ao GitHub.
 - **vimeo_publish.py:** publicação retomável de referências públicas da galeria no Vimeo; não é entrega privada de vídeo ao cliente.
 
