@@ -2697,6 +2697,65 @@
       }
     },
     {
+      "code": "F50",
+      "name": "Lente Cultural",
+      "memory_store": "lente-cultural",
+      "pattern": "f50-lente-cultural-v1",
+      "description": "Reel de tese em que um fato cultural vira lição: a pessoa fala para a câmera e, quando explica, cada nome ou coisa dita aparece numa sequência rápida de B-roll real (cenas de filme e série, gente conhecida, vídeos bem filmados), com o estudo citado num cartão central sobre o fundo borrado e legenda palavra a palavra com destaque em cursiva.",
+      "uid": "official.fbeab0d4c3e4426182f8d9bb25024829",
+      "origin": "official",
+      "design_independent": true,
+      "default_visual_identity": null,
+      "example_url": "https://github.com/Empire-Business/edicao-por-ia/blob/main/99%20-%20Sistema/examples/reference-library/F50/lente-cultural/reference.mp4",
+      "example_link_status": "provided",
+      "validation_status": "reference_analyzed",
+      "mechanism_details": {
+        "inputs": "A gravação da pessoa falando para a câmera, na vertical (um roteiro de tese ajuda: gancho, fato cultural, dado, lição e convite). Os prints reais das matérias ou estudos citados, quando houver. Opcional: cenas que a pessoa queira ver, vídeos dela encenando a frase e a música. As cenas de B-roll são buscadas pelo Cortez em TikTok, Reels, YouTube e em filmes ou séries conhecidos.",
+        "mechanism": "Reel vertical de 60 a 80 segundos. O gancho fica na câmera ou numa tela dividida com cenas em cima e a pessoa embaixo. Quando a fala explica, dá um exemplo, cita um nome, um número ou um estudo, a voz continua sobre uma sequência de B-roll real que troca a cada uma a três palavras e mostra literalmente o que está sendo dito: nome citado vira a pessoa real, ideia abstrata vira uma cena de filme ou série conhecida, comportamento vira um vídeo bem filmado de TikTok ou Reels. As imagens entram em cartões arredondados ou em tela cheia e trocam no mesmo quadro de um corte da fala, sempre em corte seco. Estudos e notícias aparecem como o print real num cartão no centro da tela, sobre o vídeo de fundo borrado e em preto e branco, com marca-texto no trecho-chave; o cartão entra e sai suave e se move de leve. Afirmações fortes, viradas, a lição e o convite voltam para a pessoa, alternando enquadramento aberto e fechado em corte seco. A legenda é pequena, palavra a palavra, e 4 a 8 palavras-chave ganham destaque grande em cursiva. A fala fica sem respiros e uma trilha instrumental contínua toca bem baixo.",
+        "steps": [
+          "Transcrever a gravação por trechos curtos, tirar erros, retomadas e respiros sem cortar a cauda das palavras e montar a fala contínua.",
+          "Dividir em gancho, explicação, dado, lição e convite e marcar o que fica na câmera e o que vira sequência de B-roll.",
+          "Para cada sequência, listar uma imagem por nome ou substantivo dito e buscar cenas reais, nítidas e sem texto queimado: a pessoa citada, a cena de filme ou série, o vídeo bem filmado, a marca citada.",
+          "Preparar os prints reais dos estudos e notícias citados, recortados no título ou trecho, com a frase-chave marcada.",
+          "Montar pelo motor patterns/f50-lente-cultural-v1 (build_master.py e compose.py), com as cores e fontes da ID escolhida, trocando cada imagem no corte da fala.",
+          "Colocar a legenda palavra a palavra e os destaques em cursiva nos momentos-chave, sem encostar nas bordas.",
+          "Mixar uma trilha instrumental contínua 14 a 17 dB abaixo da voz, com o final a −14 LUFS.",
+          "Conferir antes de entregar: cada imagem bate com a palavra, nenhum B-roll pisca, nenhuma retomada escondida ficou e o estudo é legível no celular."
+        ],
+        "avoid": "Não usar banco de imagens genérico, vídeo gerado por IA, concorrente que vende curso nem clipe com legenda ou marca d'água queimada. Não deixar B-roll piscar, ficar quase parado ou repetir o mesmo plano em seguida. Não usar letterbox com muito preto. Não pôr transição nem zoom nas trocas (só o cartão do estudo entra e sai suave). Não deixar o fundo do estudo aparecer nítido. Não cortar a cauda da última palavra. Não copiar a pessoa, a voz, o assunto, as cores ou as fontes do exemplo."
+      },
+      "reference_materials": [
+        {
+          "path": "examples/reference-library/F50/lente-cultural/reference.mp4",
+          "sha256": "cc5935dfae86deec64c50f1e705189b8e68f79c86dbaf2a4c4b169ffa6e714e6"
+        },
+        {
+          "path": "examples/reference-library/F50/lente-cultural/gancho.jpg",
+          "sha256": "1a73fae84e743f359f5b6c2c6d2a1000cbc2820e95a08c118aed400acdbbe917"
+        },
+        {
+          "path": "examples/reference-library/F50/lente-cultural/sequencia.jpg",
+          "sha256": "3e65affafd4179c2cc6a906d695d45397f2be53e567c531d6bdc00f41c6e5466"
+        },
+        {
+          "path": "examples/reference-library/F50/lente-cultural/estudo.jpg",
+          "sha256": "aa08ca4575a2796a33360f5f490ab0cd8c964f9051e1e93e092657e7df7d48b3"
+        },
+        {
+          "path": "examples/reference-library/F50/lente-cultural/pessoa.jpg",
+          "sha256": "189acb5826c2a1cfe13471cd06efe48cf75031b39f9e7eb7683eef8917868ae0"
+        },
+        {
+          "path": "examples/reference-library/F50/lente-cultural/destaque.jpg",
+          "sha256": "6587166104c6b3371dc5c702f86f430f4c79703f65d84f9827f30ca376994c46"
+        }
+      ],
+      "analysis_receipt": {
+        "path": "examples/reference-library/F50/lente-cultural/analysis.json",
+        "sha256": "727de4f5a2e50761fe3b37018ef1cf5aabae74804d845d6195dd061d643d534d"
+      }
+    },
+    {
       "code": "F51",
       "name": "Sistema Aberto",
       "memory_store": "sistema-aberto",

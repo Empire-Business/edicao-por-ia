@@ -3953,6 +3953,80 @@
       ],
       "missing_sources": []
     },
+    "F50": {
+      "code": "F50",
+      "name": "Lente Cultural",
+      "uid": "official.fbeab0d4c3e4426182f8d9bb25024829",
+      "references": [
+        {
+          "path": "examples/reference-library/F50/lente-cultural/README.md",
+          "kind": "reference_analysis",
+          "sha256": "f3ad1f1d5e8dd5150d5e696bfeeccad17dfd73efe15e5fc212ce9ee0b94b90dc",
+          "bytes": 1442,
+          "source_sha256": "ea7162f4c954e043b2d446462a3720a73d251148c47aba1f788e14d123f455fa"
+        },
+        {
+          "path": "examples/reference-library/F50/lente-cultural/analysis.json",
+          "kind": "reference_analysis",
+          "sha256": "727de4f5a2e50761fe3b37018ef1cf5aabae74804d845d6195dd061d643d534d",
+          "bytes": 6285,
+          "source_sha256": "ea7162f4c954e043b2d446462a3720a73d251148c47aba1f788e14d123f455fa"
+        },
+        {
+          "path": "examples/reference-library/F50/lente-cultural/destaque.jpg",
+          "kind": "actual_reference_image",
+          "sha256": "6587166104c6b3371dc5c702f86f430f4c79703f65d84f9827f30ca376994c46",
+          "bytes": 112039,
+          "source_sha256": "ea7162f4c954e043b2d446462a3720a73d251148c47aba1f788e14d123f455fa",
+          "caption": "Palavra-chave em destaque grande na cursiva da ID, no convite final.",
+          "at_seconds": 75.5
+        },
+        {
+          "path": "examples/reference-library/F50/lente-cultural/estudo.jpg",
+          "kind": "actual_reference_image",
+          "sha256": "aa08ca4575a2796a33360f5f490ab0cd8c964f9051e1e93e092657e7df7d48b3",
+          "bytes": 89037,
+          "source_sha256": "ea7162f4c954e043b2d446462a3720a73d251148c47aba1f788e14d123f455fa",
+          "caption": "Print real do estudo citado com o trecho-chave marcado (versão anterior ao cartão com fundo borrado).",
+          "at_seconds": 25.5
+        },
+        {
+          "path": "examples/reference-library/F50/lente-cultural/gancho.jpg",
+          "kind": "actual_reference_image",
+          "sha256": "1a73fae84e743f359f5b6c2c6d2a1000cbc2820e95a08c118aed400acdbbe917",
+          "bytes": 82016,
+          "source_sha256": "ea7162f4c954e043b2d446462a3720a73d251148c47aba1f788e14d123f455fa",
+          "caption": "Gancho em tela dividida: cena conhecida em cima, a pessoa falando embaixo, com a divisão difusa.",
+          "at_seconds": 1.0
+        },
+        {
+          "path": "examples/reference-library/F50/lente-cultural/pessoa.jpg",
+          "kind": "actual_reference_image",
+          "sha256": "189acb5826c2a1cfe13471cd06efe48cf75031b39f9e7eb7683eef8917868ae0",
+          "bytes": 80977,
+          "source_sha256": "ea7162f4c954e043b2d446462a3720a73d251148c47aba1f788e14d123f455fa",
+          "caption": "Volta para a pessoa nas afirmações fortes, com a legenda pequena palavra a palavra.",
+          "at_seconds": 70.5
+        },
+        {
+          "path": "examples/reference-library/F50/lente-cultural/reference.mp4",
+          "kind": "actual_reference_video",
+          "sha256": "cc5935dfae86deec64c50f1e705189b8e68f79c86dbaf2a4c4b169ffa6e714e6",
+          "bytes": 11402753,
+          "source_sha256": "ea7162f4c954e043b2d446462a3720a73d251148c47aba1f788e14d123f455fa"
+        },
+        {
+          "path": "examples/reference-library/F50/lente-cultural/sequencia.jpg",
+          "kind": "actual_reference_image",
+          "sha256": "3e65affafd4179c2cc6a906d695d45397f2be53e567c531d6bdc00f41c6e5466",
+          "bytes": 63976,
+          "source_sha256": "ea7162f4c954e043b2d446462a3720a73d251148c47aba1f788e14d123f455fa",
+          "caption": "Sequência de B-roll literal em cartão arredondado: o nome dito vira a pessoa real naquele instante.",
+          "at_seconds": 9.0
+        }
+      ],
+      "missing_sources": []
+    },
     "F51": {
       "code": "F51",
       "name": "Sistema Aberto",
@@ -4851,6 +4925,14 @@
     "examples/reference-library/F49/celular-de-teste/progress.jpg": "5eb2e7059839568c055e939b69c5bded6831046c32c7528f6f352e2bbbb5dc1c",
     "examples/reference-library/F49/celular-de-teste/reference.mp4": "5ebfed06737184f13924af1cd360e733db215648b7c322ccc97893ec4255c8ad",
     "examples/reference-library/F49/celular-de-teste/stopped.jpg": "ed1c46bd618e2f5bad3f078da1642c53109d498a867af14f8646f87249432a8b",
+    "examples/reference-library/F50/lente-cultural/README.md": "f3ad1f1d5e8dd5150d5e696bfeeccad17dfd73efe15e5fc212ce9ee0b94b90dc",
+    "examples/reference-library/F50/lente-cultural/analysis.json": "727de4f5a2e50761fe3b37018ef1cf5aabae74804d845d6195dd061d643d534d",
+    "examples/reference-library/F50/lente-cultural/destaque.jpg": "6587166104c6b3371dc5c702f86f430f4c79703f65d84f9827f30ca376994c46",
+    "examples/reference-library/F50/lente-cultural/estudo.jpg": "aa08ca4575a2796a33360f5f490ab0cd8c964f9051e1e93e092657e7df7d48b3",
+    "examples/reference-library/F50/lente-cultural/gancho.jpg": "1a73fae84e743f359f5b6c2c6d2a1000cbc2820e95a08c118aed400acdbbe917",
+    "examples/reference-library/F50/lente-cultural/pessoa.jpg": "189acb5826c2a1cfe13471cd06efe48cf75031b39f9e7eb7683eef8917868ae0",
+    "examples/reference-library/F50/lente-cultural/reference.mp4": "cc5935dfae86deec64c50f1e705189b8e68f79c86dbaf2a4c4b169ffa6e714e6",
+    "examples/reference-library/F50/lente-cultural/sequencia.jpg": "3e65affafd4179c2cc6a906d695d45397f2be53e567c531d6bdc00f41c6e5466",
     "examples/reference-library/F51/sistema-aberto/README.md": "34446572987a6ce39f99a1c7085ebf42081397afaa52c9061248e37281851854",
     "examples/reference-library/F51/sistema-aberto/analysis.json": "b7485db33e308d046aba0d0f7044fd226d3e2e7d71bb593a6967daf36eab3980",
     "examples/reference-library/F51/sistema-aberto/apresentador.jpg": "09bf907b3727f7cafbe95a738ed6b6badf63fe71e78729c1b91395062bdc97c0",

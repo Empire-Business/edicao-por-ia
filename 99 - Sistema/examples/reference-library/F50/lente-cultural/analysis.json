@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "format_code": "F50",
+  "format_uid": "official.fbeab0d4c3e4426182f8d9bb25024829",
+  "example_url": "https://github.com/Empire-Business/edicao-por-ia/blob/main/99%20-%20Sistema/examples/reference-library/F50/lente-cultural/reference.mp4",
+  "mechanism_details": {
+    "inputs": "A gravação da pessoa falando para a câmera, na vertical (um roteiro de tese ajuda: gancho, fato cultural, dado, lição e convite). Os prints reais das matérias ou estudos citados, quando houver. Opcional: cenas que a pessoa queira ver, vídeos dela encenando a frase e a música. As cenas de B-roll são buscadas pelo Cortez em TikTok, Reels, YouTube e em filmes ou séries conhecidos.",
+    "mechanism": "Reel vertical de 60 a 80 segundos. O gancho fica na câmera ou numa tela dividida com cenas em cima e a pessoa embaixo. Quando a fala explica, dá um exemplo, cita um nome, um número ou um estudo, a voz continua sobre uma sequência de B-roll real que troca a cada uma a três palavras e mostra literalmente o que está sendo dito: nome citado vira a pessoa real, ideia abstrata vira uma cena de filme ou série conhecida, comportamento vira um vídeo bem filmado de TikTok ou Reels. As imagens entram em cartões arredondados ou em tela cheia e trocam no mesmo quadro de um corte da fala, sempre em corte seco. Estudos e notícias aparecem como o print real num cartão no centro da tela, sobre o vídeo de fundo borrado e em preto e branco, com marca-texto no trecho-chave; o cartão entra e sai suave e se move de leve. Afirmações fortes, viradas, a lição e o convite voltam para a pessoa, alternando enquadramento aberto e fechado em corte seco. A legenda é pequena, palavra a palavra, e 4 a 8 palavras-chave ganham destaque grande em cursiva. A fala fica sem respiros e uma trilha instrumental contínua toca bem baixo.",
+    "steps": [
+      "Transcrever a gravação por trechos curtos, tirar erros, retomadas e respiros sem cortar a cauda das palavras e montar a fala contínua.",
+      "Dividir em gancho, explicação, dado, lição e convite e marcar o que fica na câmera e o que vira sequência de B-roll.",
+      "Para cada sequência, listar uma imagem por nome ou substantivo dito e buscar cenas reais, nítidas e sem texto queimado: a pessoa citada, a cena de filme ou série, o vídeo bem filmado, a marca citada.",
+      "Preparar os prints reais dos estudos e notícias citados, recortados no título ou trecho, com a frase-chave marcada.",
+      "Montar pelo motor patterns/f50-lente-cultural-v1 (build_master.py e compose.py), com as cores e fontes da ID escolhida, trocando cada imagem no corte da fala.",
+      "Colocar a legenda palavra a palavra e os destaques em cursiva nos momentos-chave, sem encostar nas bordas.",
+      "Mixar uma trilha instrumental contínua 14 a 17 dB abaixo da voz, com o final a −14 LUFS.",
+      "Conferir antes de entregar: cada imagem bate com a palavra, nenhum B-roll pisca, nenhuma retomada escondida ficou e o estudo é legível no celular."
+    ],
+    "avoid": "Não usar banco de imagens genérico, vídeo gerado por IA, concorrente que vende curso nem clipe com legenda ou marca d'água queimada. Não deixar B-roll piscar, ficar quase parado ou repetir o mesmo plano em seguida. Não usar letterbox com muito preto. Não pôr transição nem zoom nas trocas (só o cartão do estudo entra e sai suave). Não deixar o fundo do estudo aparecer nítido. Não cortar a cauda da última palavra. Não copiar a pessoa, a voz, o assunto, as cores ou as fontes do exemplo."
+  },
+  "references": [
+    {
+      "path": "examples/reference-library/F50/lente-cultural/reference.mp4",
+      "sha256": "cc5935dfae86deec64c50f1e705189b8e68f79c86dbaf2a4c4b169ffa6e714e6"
+    }
+  ],
+  "observations": [
+    {
+      "path": "examples/reference-library/F50/lente-cultural/gancho.jpg",
+      "sha256": "1a73fae84e743f359f5b6c2c6d2a1000cbc2820e95a08c118aed400acdbbe917",
+      "at_seconds": 1.0,
+      "caption": "Gancho em tela dividida: cena conhecida em cima, a pessoa falando embaixo, com a divisão difusa."
+    },
+    {
+      "path": "examples/reference-library/F50/lente-cultural/sequencia.jpg",
+      "sha256": "3e65affafd4179c2cc6a906d695d45397f2be53e567c531d6bdc00f41c6e5466",
+      "at_seconds": 9.0,
+      "caption": "Sequência de B-roll literal em cartão arredondado: o nome dito vira a pessoa real naquele instante."
+    },
+    {
+      "path": "examples/reference-library/F50/lente-cultural/estudo.jpg",
+      "sha256": "aa08ca4575a2796a33360f5f490ab0cd8c964f9051e1e93e092657e7df7d48b3",
+      "at_seconds": 25.5,
+      "caption": "Print real do estudo citado com o trecho-chave marcado (versão anterior ao cartão com fundo borrado)."
+    },
+    {
+      "path": "examples/reference-library/F50/lente-cultural/pessoa.jpg",
+      "sha256": "189acb5826c2a1cfe13471cd06efe48cf75031b39f9e7eb7683eef8917868ae0",
+      "at_seconds": 70.5,
+      "caption": "Volta para a pessoa nas afirmações fortes, com a legenda pequena palavra a palavra."
+    },
+    {
+      "path": "examples/reference-library/F50/lente-cultural/destaque.jpg",
+      "sha256": "6587166104c6b3371dc5c702f86f430f4c79703f65d84f9827f30ca376994c46",
+      "at_seconds": 75.5,
+      "caption": "Palavra-chave em destaque grande na cursiva da ID, no convite final."
+    }
+  ],
+  "engine": "patterns/f50-lente-cultural-v1",
+  "source": {
+    "kind": "author_video_published_on_request",
+    "requested": "2026-12-22",
+    "original_filename": "exemplo-v8.mp4",
+    "original_sha256": "ea7162f4c954e043b2d446462a3720a73d251148c47aba1f788e14d123f455fa",
+    "duration_s": 76.03,
+    "width": 1080,
+    "height": 1920,
+    "codec": "h264",
+    "reference_copy_transcoded": true,
+    "reference_copy_note": "Cópia H.264 leve em 720x1280 (limite do GitHub e da galeria); o vídeo original fica na instalação do autor."
+  },
+  "review": {
+    "date": "2026-12-22",
+    "method": "Quadros reais do vídeo, um por componente visível na composição, conferidos em folha de contato.",
+    "auditory_review": false,
+    "artistic_execution_certified": false,
+    "third_party_media": "Trechos de filmes, séries e vídeos de terceiros escolhidos para aquele vídeo como B-roll ilustrativo e o print de um estudo citado. Não são padrão do formato."
+  }
+}

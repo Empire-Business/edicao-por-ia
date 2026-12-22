@@ -1387,6 +1387,33 @@
       "caption": "Cartão final: \"Manda o vídeo parado. Ele volta pronto.\" e o botão \"Saiba mais\"."
     }
   ],
+  "F50": [
+    {
+      "path": "examples/reference-library/F50/lente-cultural/gancho.jpg",
+      "sha256": "1a73fae84e743f359f5b6c2c6d2a1000cbc2820e95a08c118aed400acdbbe917",
+      "caption": "Gancho em tela dividida: cena conhecida em cima, a pessoa falando embaixo, com a divisão difusa."
+    },
+    {
+      "path": "examples/reference-library/F50/lente-cultural/sequencia.jpg",
+      "sha256": "3e65affafd4179c2cc6a906d695d45397f2be53e567c531d6bdc00f41c6e5466",
+      "caption": "Sequência de B-roll literal em cartão arredondado: o nome dito vira a pessoa real naquele instante."
+    },
+    {
+      "path": "examples/reference-library/F50/lente-cultural/estudo.jpg",
+      "sha256": "aa08ca4575a2796a33360f5f490ab0cd8c964f9051e1e93e092657e7df7d48b3",
+      "caption": "Print real do estudo citado com o trecho-chave marcado (versão anterior ao cartão com fundo borrado)."
+    },
+    {
+      "path": "examples/reference-library/F50/lente-cultural/pessoa.jpg",
+      "sha256": "189acb5826c2a1cfe13471cd06efe48cf75031b39f9e7eb7683eef8917868ae0",
+      "caption": "Volta para a pessoa nas afirmações fortes, com a legenda pequena palavra a palavra."
+    },
+    {
+      "path": "examples/reference-library/F50/lente-cultural/destaque.jpg",
+      "sha256": "6587166104c6b3371dc5c702f86f430f4c79703f65d84f9827f30ca376994c46",
+      "caption": "Palavra-chave em destaque grande na cursiva da ID, no convite final."
+    }
+  ],
   "F51": [
     {
       "path": "examples/reference-library/F51/sistema-aberto/capitulo.jpg",
