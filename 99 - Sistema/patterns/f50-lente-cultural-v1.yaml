@@ -1,6 +1,7 @@
 id: f50-lente-cultural-v1
 version: 1
-status: draft
+status: approved
+approved_from: "Aprovado pelo autor em 23/12/2026 para uso por quem tiver acesso à fábrica; refinado em vídeos reais dele entre 15 e 22/12/2026."
 format_code: F50
 name: Lente Cultural
 example: 'examples/reference-library/F50/lente-cultural/reference.mp4 — vídeo real do autor feito pelo Cortez com este
