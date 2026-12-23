@@ -258,11 +258,13 @@ def dependency_plan(root,capability='speech',system=None,machine=None):
         else:notes.append('Gerenciador compatível não encontrado. O agente deve apresentar um caminho de instalação para este sistema e pedir autorização.')
     else:
         if not py.is_file():commands.append([sys.executable,'-m','venv',str(root/'.venv')])
-        packages=['PyYAML>=6,<7','requests>=2.31,<3']
-        if capability=='speech':packages+=['mlx-whisper'] if system=='Darwin' and machine.lower() in ('arm64','aarch64') else ['faster-whisper']
+        packages=['PyYAML>=6,<7','requests>=2.31,<3'];pip_options=[]
+        if capability=='speech':
+            if system=='Darwin' and machine.lower() in ('arm64','aarch64'):packages+=['mlx-whisper']
+            else:packages+=['faster-whisper','av>=14,<15'];pip_options+=['--only-binary=av']
         if capability=='motion':packages+=['playwright','Pillow>=10,<13','numpy>=1.26,<3']
         if capability=='studio-audio':packages+=['numpy>=1.26,<3','librosa>=0.11,<0.12','soundfile>=0.12,<1']
-        commands.append([str(py),'-m','pip','install',*packages])
+        commands.append([str(py),'-m','pip','install',*pip_options,*packages])
         if capability=='motion':
             commands.append([str(py),'-m','playwright','install','chromium'])
             if not shutil.which('node'):notes.append('Node.js não encontrado: necessário para testes JS e rotas React/Node. O renderer HTML/Canvas por Python não depende de Node.')
