@@ -25,6 +25,9 @@ class MotionPlanTests(unittest.TestCase):
         with patch('composite_motion.probe',return_value=self.meta):return build_command(self.pp,self.r/'out.mp4')
     def test_valid_audio_preserved(self):
         cmd,r=self.run_plan();self.assertIn('0:a?',cmd);self.assertIn('copy',cmd);self.assertNotIn('-shortest',cmd);self.assertEqual(r['layers'],1)
+    def test_enable_window_is_time_based(self):
+        cmd,_=self.run_plan();fc=cmd[cmd.index('-filter_complex')+1]
+        self.assertIn("enable='gte(t,0.100000)*lt(t,0.233333)'",fc);self.assertNotIn('gte(n,',fc)
     def test_wrong_timebase(self):
         self.plan['timebase']='source_seconds'
         with self.assertRaises(ValueError):self.run_plan()

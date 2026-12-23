@@ -58,7 +58,7 @@ def build_command(plan_path:Path,output:Path)->tuple[list[str],dict]:
             if not fp.is_file() or sha(fp)!=f['sha256']:raise ValueError('Missing/modified PNG frame')
         cmd+=['-framerate',str(fps),'-start_number','0','-i',str(mp.parent/'%06d.png')]
         filters.append(f'[{index}:v]setpts=PTS-STARTPTS+{start}/{fps}/TB,format=rgba[m{index}]')
-        filters.append(f'[{last}][m{index}]overlay=eof_action=pass:repeatlast=0:format=yuv420:enable=\'gte(n,{start})*lt(n,{start+n})\'[v{index}]')
+        filters.append(f'[{last}][m{index}]overlay=eof_action=pass:repeatlast=0:format=yuv420:enable=\'gte(t,{start/fps:.6f})*lt(t,{(start+n)/fps:.6f})\'[v{index}]')
         last=f'v{index}'
     if output.exists() or output in inputs:raise ValueError('Output exists or aliases an input; use a new path')
     # No shortest flag: a short layer must not truncate the master. Audio stays from base.
