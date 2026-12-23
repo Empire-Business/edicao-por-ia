@@ -278,6 +278,11 @@
       "definition_sha256": "e8e44c250536d1fb8d02ae96dadfd997df5552bb9e6cbbc0a98faaddd4126a53",
       "pattern_sha256": "05d1889d0f5a74365d0ce10348f8ec8ca0a6b1703a158500dca3808e5ff61722"
     },
+    "official.fbeab0d4c3e4426182f8d9bb25024829": {
+      "code": "F50",
+      "definition_sha256": "2f2bf277c3553fdf4eea01851930065f0f5cddc4c137b2f4dceecb37f49339bd",
+      "pattern_sha256": "686f07c81532f91a206ab867d3eef6f6d4305b85536bc76badbf5cf54f571475"
+    },
     "official.828555e4b6ae4227942f8144762d5ee3": {
       "code": "F51",
       "definition_sha256": "180134dc56784d50a3d627f0c856a430a230e9183e244145ca97b8c8d3ed1817",

@@ -2280,6 +2280,75 @@
       "saiba mais"
     ]
   },
+  "F50": {
+    "category": "presenter",
+    "categories": [
+      "presenter",
+      "explain"
+    ],
+    "tags": [
+      "Apresentador",
+      "B-roll literal",
+      "Cenas de filme e série",
+      "Estudo na tela",
+      "Legenda palavra a palavra",
+      "Destaque em cursiva"
+    ],
+    "use": "Explicar uma ideia ou um comportamento a partir de um fato cultural, um estudo ou um caso conhecido e transformar isso numa lição, com a pessoa falando e cada coisa dita aparecendo na tela.",
+    "cameraRequired": true,
+    "hasPersonOnScreen": true,
+    "startingMaterials": [
+      "Gravação da pessoa falando para a câmera, na vertical",
+      "Prints dos estudos ou notícias citados (opcional)",
+      "Cenas que queira ver (opcional)",
+      "Música (opcional)"
+    ],
+    "buildingBlocks": [
+      "Gancho na câmera ou em tela dividida",
+      "Sequências de B-roll literal",
+      "Cenas de filme e série",
+      "Pessoa citada na tela",
+      "Estudo num cartão sobre fundo borrado",
+      "Legenda palavra a palavra",
+      "Destaque em cursiva",
+      "Trilha instrumental baixa"
+    ],
+    "searchTerms": [
+      "reels",
+      "tiktok",
+      "shorts",
+      "vertical",
+      "tese",
+      "cultural",
+      "cultura",
+      "cultura pop",
+      "comportamento",
+      "geração",
+      "curiosidade",
+      "ciência explica",
+      "estudo",
+      "dado",
+      "filme",
+      "série",
+      "cenas de filme",
+      "famosos",
+      "gente famosa",
+      "b-roll",
+      "broll",
+      "imagem por palavra",
+      "uma imagem por palavra",
+      "b-roll literal",
+      "apresentador",
+      "pessoa falando",
+      "legenda palavra a palavra",
+      "cursiva",
+      "fundo borrado",
+      "print de estudo",
+      "lição",
+      "mercado",
+      "negócios"
+    ]
+  },
   "F51": {
     "category": "products",
     "categories": [

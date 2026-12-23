@@ -4190,6 +4190,114 @@
       "examples": []
     },
     {
+      "code": "F50",
+      "name": "Lente Cultural",
+      "description": "Reel de tese em que um fato cultural vira lição: a pessoa fala para a câmera e, quando explica, cada nome ou coisa dita aparece numa sequência rápida de B-roll real (cenas de filme e série, gente conhecida, vídeos bem filmados), com o estudo citado num cartão central sobre o fundo borrado e legenda palavra a palavra com destaque em cursiva.",
+      "category": "presenter",
+      "tags": [
+        "Apresentador",
+        "B-roll literal",
+        "Cenas de filme e série",
+        "Estudo na tela",
+        "Legenda palavra a palavra",
+        "Destaque em cursiva"
+      ],
+      "use": "Explicar uma ideia ou um comportamento a partir de um fato cultural, um estudo ou um caso conhecido e transformar isso numa lição, com a pessoa falando e cada coisa dita aparecendo na tela.",
+      "inputs": "A gravação da pessoa falando para a câmera, na vertical (um roteiro de tese ajuda: gancho, fato cultural, dado, lição e convite). Os prints reais das matérias ou estudos citados, quando houver. Opcional: cenas que a pessoa queira ver, vídeos dela encenando a frase e a música. As cenas de B-roll são buscadas pelo Cortez em TikTok, Reels, YouTube e em filmes ou séries conhecidos.",
+      "mechanism": "Reel vertical de 60 a 80 segundos. O gancho fica na câmera ou numa tela dividida com cenas em cima e a pessoa embaixo. Quando a fala explica, dá um exemplo, cita um nome, um número ou um estudo, a voz continua sobre uma sequência de B-roll real que troca a cada uma a três palavras e mostra literalmente o que está sendo dito: nome citado vira a pessoa real, ideia abstrata vira uma cena de filme ou série conhecida, comportamento vira um vídeo bem filmado de TikTok ou Reels. As imagens entram em cartões arredondados ou em tela cheia e trocam no mesmo quadro de um corte da fala, sempre em corte seco. Estudos e notícias aparecem como o print real num cartão no centro da tela, sobre o vídeo de fundo borrado e em preto e branco, com marca-texto no trecho-chave; o cartão entra e sai suave e se move de leve. Afirmações fortes, viradas, a lição e o convite voltam para a pessoa, alternando enquadramento aberto e fechado em corte seco. A legenda é pequena, palavra a palavra, e 4 a 8 palavras-chave ganham destaque grande em cursiva. A fala fica sem respiros e uma trilha instrumental contínua toca bem baixo.",
+      "steps": [
+        "Transcrever a gravação por trechos curtos, tirar erros, retomadas e respiros sem cortar a cauda das palavras e montar a fala contínua.",
+        "Dividir em gancho, explicação, dado, lição e convite e marcar o que fica na câmera e o que vira sequência de B-roll.",
+        "Para cada sequência, listar uma imagem por nome ou substantivo dito e buscar cenas reais, nítidas e sem texto queimado: a pessoa citada, a cena de filme ou série, o vídeo bem filmado, a marca citada.",
+        "Preparar os prints reais dos estudos e notícias citados, recortados no título ou trecho, com a frase-chave marcada.",
+        "Montar pelo motor patterns/f50-lente-cultural-v1 (build_master.py e compose.py), com as cores e fontes da ID escolhida, trocando cada imagem no corte da fala.",
+        "Colocar a legenda palavra a palavra e os destaques em cursiva nos momentos-chave, sem encostar nas bordas.",
+        "Mixar uma trilha instrumental contínua 14 a 17 dB abaixo da voz, com o final a −14 LUFS.",
+        "Conferir antes de entregar: cada imagem bate com a palavra, nenhum B-roll pisca, nenhuma retomada escondida ficou e o estudo é legível no celular."
+      ],
+      "avoid": "Não usar banco de imagens genérico, vídeo gerado por IA, concorrente que vende curso nem clipe com legenda ou marca d'água queimada. Não deixar B-roll piscar, ficar quase parado ou repetir o mesmo plano em seguida. Não usar letterbox com muito preto. Não pôr transição nem zoom nas trocas (só o cartão do estudo entra e sai suave). Não deixar o fundo do estudo aparecer nítido. Não cortar a cauda da última palavra. Não copiar a pessoa, a voz, o assunto, as cores ou as fontes do exemplo.",
+      "pattern": "f50-lente-cultural-v1",
+      "video": "assets/videos/F50-lente-cultural.mp4",
+      "vimeo": null,
+      "duration": 76,
+      "evidence": "video",
+      "evidenceLabel": "Vídeo do autor",
+      "evidenceNote": "Vídeo real do autor, feito pelo Cortez com este formato e registrado como modelo a pedido dele em 22/12/2026. A pessoa, a voz, o assunto, as cenas de B-roll, as cores e as fontes são do exemplo, não padrões: cada edição usa o próprio material e a ID escolhida. Neste exemplo o estudo ainda aparece no estilo anterior; o padrão atual é o cartão central com fundo borrado descrito na receita.",
+      "categories": [
+        "presenter",
+        "explain"
+      ],
+      "cameraRequired": true,
+      "hasPersonOnScreen": true,
+      "startingMaterials": [
+        "Gravação da pessoa falando para a câmera, na vertical",
+        "Prints dos estudos ou notícias citados (opcional)",
+        "Cenas que queira ver (opcional)",
+        "Música (opcional)"
+      ],
+      "buildingBlocks": [
+        "Gancho na câmera ou em tela dividida",
+        "Sequências de B-roll literal",
+        "Cenas de filme e série",
+        "Pessoa citada na tela",
+        "Estudo num cartão sobre fundo borrado",
+        "Legenda palavra a palavra",
+        "Destaque em cursiva",
+        "Trilha instrumental baixa"
+      ],
+      "searchTerms": [
+        "reels",
+        "tiktok",
+        "shorts",
+        "vertical",
+        "tese",
+        "cultural",
+        "cultura",
+        "cultura pop",
+        "comportamento",
+        "geração",
+        "curiosidade",
+        "ciência explica",
+        "estudo",
+        "dado",
+        "filme",
+        "série",
+        "cenas de filme",
+        "famosos",
+        "gente famosa",
+        "b-roll",
+        "broll",
+        "imagem por palavra",
+        "uma imagem por palavra",
+        "b-roll literal",
+        "apresentador",
+        "pessoa falando",
+        "legenda palavra a palavra",
+        "cursiva",
+        "fundo borrado",
+        "print de estudo",
+        "lição",
+        "mercado",
+        "negócios"
+      ],
+      "poster": "assets/posters/F50-lente-cultural.jpg",
+      "referenceFrames": [
+        {
+          "poster": "assets/posters/F50-lente-cultural-frame-0.jpg",
+          "caption": "Sequência de B-roll literal em cartão arredondado: o nome dito vira a pessoa real naquele instante."
+        },
+        {
+          "poster": "assets/posters/F50-lente-cultural-frame-1.jpg",
+          "caption": "Print real do estudo citado com o trecho-chave marcado (versão anterior ao cartão com fundo borrado)."
+        },
+        {
+          "poster": "assets/posters/F50-lente-cultural-frame-2.jpg",
+          "caption": "Palavra-chave em destaque grande na cursiva da ID, no convite final."
+        }
+      ],
+      "examples": []
+    },
+    {
       "code": "F51",
       "name": "Sistema Aberto",
       "description": "Aula longa 16:9 em que a pessoa ensina e o produto é aberto na tela peça por peça: telas reais com lente de foco, cartões de capítulo, termos explicados como verbete, números gigantes, prompts para pausar e copiar e legenda o tempo todo.",

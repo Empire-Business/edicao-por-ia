@@ -1,0 +1,218 @@
+id: f50-lente-cultural-v1
+version: 1
+status: approved
+approved_from: "Aprovado pelo autor em 23/12/2026 para uso por quem tiver acesso à fábrica; refinado em vídeos reais dele entre 15 e 22/12/2026."
+format_code: F50
+name: Lente Cultural
+example: 'examples/reference-library/F50/lente-cultural/reference.mp4 — vídeo real do autor feito pelo Cortez com este
+  formato (antes do cartão de estudo com fundo borrado, que entrou na receita em 22/12/2026).'
+origin_note: 'Formato criado a pedido do autor em 15/12/2026 a partir de 11 Reels de referência de terceiros (não
+  distribuídos; só a medição virou receita) e refinado em vídeos reais dele até 22/12/2026. Mecanismos medidos
+  quadro a quadro (cortes por histograma a 30 fps, transcrição com tempos por palavra, estéreo mid/side para a
+  trilha). Paleta e fontes NÃO são deste formato: vêm da ID escolhida. Nunca usar o nome, a marca ou o CTA de quem
+  inspirou as referências, nem a pessoa, a voz ou o assunto do exemplo.'
+purpose: 'Reel de 60–80 s em que um fato cultural verificável (comportamento, geração, dado, estudo, caso de marca)
+  é escalado até uma lei de mercado e fecha num convite. A pessoa fala para a lente em plano médio cinematográfico;
+  cerca de metade do tempo a voz continua sobre B-roll real trocando a cada ~0,7 s; legenda pequena palavra a palavra
+  no terço inferior-central com 4–7 destaques em duas camadas (sem serifa grande + cursiva fina).'
+engine: hybrid (ffmpeg + camada PIL; implementação de referência em patterns/f50-lente-cultural-v1/)
+output:
+  width: 1080
+  height: 1920
+  fps: 30
+  fit: cover
+  duration_target_s: [60, 80]
+  loudness_lufs: -14
+
+editorial:
+  target_pace: tight   # ritmo editorial: sem respiros; valores reais em silence_removal abaixo
+  speech_rate_reference_wps: 3.1     # mediana das 11 refs (2,4–3,7); não acelerar a fala além de 1,08x
+  remove_explicit_mistakes: true
+  filler_policy: aggressive
+  repeated_takes: keep_best_take_only
+  breaths: remove                    # na referência só 2–4 % do tempo não tem voz
+  silence_removal:
+    enabled: true
+    minimum_silence_seconds: 0.12
+    keep_pause_seconds: 0.03
+    word_handle_seconds: 0.03
+    minimum_cut_seconds: 0.25
+    trim_edges: true
+  max_gap_between_words_s: 0.35      # maior lacuna medida 0,26–0,66 s; mediana 0
+  first_word_at_s: 0.0               # o gancho começa no primeiro quadro, sem respiro
+  tail_after_last_word_s: [0.05, 1.0]  # termina logo após a última palavra; às vezes 0,4–1 s de preto
+  hidden_retakes: 'Obrigatório find_hidden_retakes na fonte e na voz final.'
+
+script_structure:   # tese cultural; ~200–280 palavras
+- 'GANCHO 0–3 s: afirmação provocativa ou fato chocante, pessoa em tela cheia, 1º destaque em 2 camadas
+  (ex.: "As pessoas altamente X têm o curioso hábito de…", "X é o novo luxo", "A gente tá ficando tão X que…")'
+- 'VIRADA 3–8 s: "É com X que…/Isso é o que dizem…" — primeira rajada de B-roll'
+- 'PROMESSA/CREDENCIAL curta ("e a ciência explica", "esse é o guia definitivo")'
+- 'PROVA: dado com fonte (print da matéria/estudo com o trecho marcado), nomes citados viram retratos em sequência'
+- 'DESENVOLVIMENTO: 2–4 ideias, cada uma = frase da pessoa + 2–6 imagens que ilustram palavra por palavra'
+- 'LEI DE MERCADO / LIÇÃO: pessoa em tela cheia, destaque em 2 camadas'
+- 'CTA 5–17 s finais: pessoa em tela cheia, plano mais longo do vídeo (diagnóstico, aplique-se no link, comente,
+  envie para alguém, siga); último destaque em 2 camadas no verbo da ação'
+
+presenter:
+  share_of_runtime: [0.46, 0.69]     # medido; alvo 0,55
+  shot_duration_s: {median: 1.9, p25: 0.85, p75: 3.0, cta_block: [5, 17]}
+  framing: 'Plano médio sentado (do quadril/joelho para cima), centralizado, olhos ~30–36 % da altura, fundo
+    com profundidade (estante, luminária prática, planta), desfoque de lente. Variação por frase: 1,00 ↔ 1,25–1,45
+    (punch-in até o busto) em corte seco; nunca zoom animado contínuo.'
+  gaze_gate: 'NÃO é padrão do formato (22/12/2026): a pessoa pode aparecer mesmo sem olhar para a lente. Só quando
+    o usuário pedir (é um jeito pessoal de gravar): pessoa só olhando para a lente; lendo/olhando para baixo = voz sobre B-roll.'
+  optional_inserts: 'Planos dela encenando a frase (alongando, pedalando, mexendo no tablet) quando gravados —
+    tratar como B-roll próprio de altíssimo valor.'
+
+broll:
+  placement_rule: 'MEDIDO (placement.json, 11 vídeos) e confirmado pelo autor em 15/12/2026: o B-roll vem em
+    SEQUÊNCIAS que cobrem frases inteiras, não em inserts soltos de uma palavra. Estrutura: (1) gancho inteiro na
+    câmera (primeira frase, 3–5 s); (2) frase de exemplo/explicação/lista/estudo/nome citado → sequência de B-roll
+    (mediana 7,7 s, 3–12 imagens), trocando de imagem a cada 1–3 palavras, muitas vezes 2–3 planos seguidos do MESMO
+    assunto (drone → fachada; cena → contraplano); (3) afirmação forte, pergunta retórica, virada e conclusão → câmera
+    (blocos de 2–5 s); (4) CTA e fechamento na câmera (6–10 s no fim). Imagem isolada entre duas falas é rara (4 em ~60).'
+  min_duration: 'Nunca piscar: dentro de sequência ≥ 0,6 s (referência p25 0,47 / mediana 0,80); imagem isolada
+    ≥ 0,85 s. Só o strobe usa 0,10 s. O compositor recusa o plano que violar (min_broll_run_s / min_broll_isolated_s).'
+  framing: 'Enquadrar pelo ASSUNTO: cabeça inteira + ombros quando há rosto, objeto principal (saliência) quando não;
+    nunca cortar o assunto nem desenquadrar. Faixas/retângulos de texto queimado e marca d’água vão em "avoid" e a
+    janela foge deles; se não der, trocar o trecho/clipe. Implementado em compose.subject_window.'
+  logic_doc: 'patterns/f50-lente-cultural-v1/LOGICA-DO-BROLL.md: quando entra imagem, que imagem por tipo de
+    palavra, ritmo.'
+  presenter_framing: 'Cada volta para a câmera troca o enquadramento: aberto (zoom 1.12) ↔ fechado (1.42), e o
+    gancho longo ganha um punch-in em corte seco no meio (como nas referências).'
+  cut_sync: 'Retorno do autor 15/12/2026: entrada, troca e saída de B-roll caem NO MESMO QUADRO de um corte da
+    fala (respiro/junção do master). O compositor encaixa a fronteira pessoa↔B-roll no corte a até 0,6 s e a troca
+    B-roll→B-roll no corte a até 0,3 s (snap_to_cut_s / snap_inrun_s), e recusa qualquer plano da pessoa < 0,5 s
+    (nas referências o menor tem 0,53 s em 80). Também pula cortes internos do clipe baixado nas pontas (clean_ss),
+    para nenhum quadro de outra cena piscar. Registro: edit/snap_to_cuts.json.'
+  people_choice: 'Preferir nomes conhecidos (gringos ou cultura pop) e cenas que tangenciam a frase com clareza;
+    estética de TikTok com boa qualidade. Evitar anônimos genéricos.'
+  share_of_runtime: [0.31, 0.54]
+  shot_duration_s: {median: 0.70, p25: 0.43, p75: 1.23, flash_min: 0.10}
+  words_per_image: [2, 5]            # mediana 4,65 palavras por plano somando pessoa e B-roll
+  cut_on_word_boundary_ms: 80        # 60 % dos cortes caem a ≤ 80 ms de uma fronteira de palavra
+  cuts_per_minute: [29, 48]          # mediana 41
+  semantic_rule: 'Cada imagem mostra literalmente a palavra/nome que está sendo dito naquele instante (nome citado →
+    retrato; "banho" → banho; "fones brancos" → fones brancos). Troca junto com o substantivo seguinte.'
+  sources_priority:
+  - 'Retrato/foto icônica da pessoa citada (pintura, foto histórica, tapete vermelho) — tela cheia'
+  - 'Cena icônica de filme, série ou novela que todo mundo reconhece — faixa de cinema 16:9 ou cartão'
+  - 'Print da matéria/estudo real com o trecho marcado (marca-texto amarelo ou rosa) — cartão branco inclinado'
+  - 'Clipe estético de TikTok/Reels de creator real (rotina, luxo, Gen Z, viagem, cozinha), sem texto queimado'
+  - 'Marca/produto/loja citados (campanha, vitrine, embalagem) — o produto real, não genérico'
+  - 'Visual científico (render 3D de cérebro, ressonância, neurônios) para "ciência/estudo"'
+  - 'Gravação própria encenada pela pessoa (quando existir)'
+  forbidden: 'banco genérico, vídeo gerado por IA, concorrente brasileiro que vende curso, clipe com legenda/marca
+    d’água queimada que não saia com recorte leve, logo de quem inspirou o formato.'
+  research: 'ScrapeCreators (TikTok/YouTube) via tools/broll_research.py; YouTube sem arquivo → tools/apify_youtube.py
+    (até 3 vídeos por edição, preferir curtos); prints com navegador/arquivo enviado. Registrar fonte de cada clipe.'
+
+layouts:
+  family_rule: 'Cada vídeo escolhe UMA família dominante de B-roll (cartão OU tela cheia OU faixa de cinema) e usa as
+    outras só como exceção. Medido nos 11: 5 dominados por cartão, 4 por tela cheia, 1 por faixa de cinema, 1 misto.'
+  full: 'B-roll vertical em tela cheia (cover). Fotos paradas ficam paradas (sem Ken Burns).'
+  card: 'Mídia em cartão de cantos arredondados (raio ≈ 48 px) centralizado no preto puro. Quadrado 950×945
+    (x 65, y 485) ou retrato 950×1330 (y 295). Sem borda, sem sombra. Mantém o tamanho durante toda a sequência.'
+  letterbox: 'Clipe 16:9 de filme/série em largura total (1080×~610 ou 1080×855 com corte), centralizado no preto.'
+  article: 'Print de matéria/estudo REAL (só quando a fala cita estudo/notícia), padrão desde 22/12/2026 (style "blurcard"):
+    o vídeo de fundo (a própria fala) continua rodando com desfoque gaussiano forte, em preto e branco e escurecido,
+    quase invisível, e NUNCA volta a ficar nítido dentro do estudo (pode ser a pessoa lendo). Cena → estudo e estudo →
+    cena em corte seco normal (jump cut); só o cartão entra e sai suave. O print fica CENTRALIZADO na tela
+    num cartão branco de cantos arredondados (raio ≈ 34 px, ~900 px de largura, altura máx. ~780 px, sombra suave) e a
+    legenda desce para logo abaixo do cartão enquanto ele está na tela. Entrada ~0,6 s e saída ~0,5 s, sutis (curva
+    suave nas duas pontas: surge subindo de leve e crescendo de 95 %; sai descendo um pouco); leve movimento contínuo
+    enquanto está na tela (aproxima ~3,5 % e sobe ~14 px), para não ficar estático. Marca-texto lento (~0,7 s por linha,
+    depois que o cartão assenta) na cor da ID. Print alto mostra o topo (título + autores) e corta numa faixa vazia
+    entre linhas; ou recortar com crop. Estilos antigos só se o plano pedir: sheet3d, sheet, flat.'
+  strobe: 'Rajada de variações do MESMO objeto (cérebros, embalagens, retratos) a 3 quadros (0,10 s) cada, 6–16
+    imagens, enquanto a pessoa fala 2–4 palavras. No máximo 1–2 rajadas por vídeo.'
+  repeat_hold: 'O mesmo clipe pode continuar por 2–3 cortes de legenda (jump-cut dentro do clipe) para manter
+    a sensação de troca sem nova imagem.'
+  black: 'Pode fechar com 0,4–1,0 s de preto depois da última palavra.'
+
+captions:
+  mechanism: 'Frase de 1–4 palavras (≤ 22 caracteres por linha, 1 linha) centralizada; as palavras SURGEM uma a uma
+    no instante em que são ditas (sem animação de entrada, corte seco de 1 quadro), dentro da posição final da frase
+    inteira (não recentraliza). A frase some quando a próxima começa. Não segue os cortes de imagem: atravessa cortes.'
+  case: lowercase_as_spoken     # minúsculas exceto início de frase/nomes; mantém pontuação final (. ,)
+  font_role: body_sans_bold      # sem serifa geométrica bold da ID, tracking −2 a −3 %
+  size_px: {cap_height: 40, font: 62}   # em 1080 de largura
+  color_role: text               # branco
+  shadow: 'sombra suave preta 35 % opacidade, raio 18 px, sem contorno'
+  position_y: {person: 0.62, card: 0.59, full_broll: 0.60, range: [0.55, 0.68]}   # centro da linha / altura
+  position_rule: 'Uma altura fixa por vídeo (lower-middle), sobre o peito da pessoa; nunca no rosto nem no topo.'
+  highlights:
+    count_per_video: [4, 8]
+    where: 'gancho, palavra-chave de cada bloco, número/dado, lição e CTA'
+    variants:
+    - 'DUPLA A: linha sem serifa branca pequena + palavra-chave em CURSIVA grande (≈2× altura) logo abaixo,
+       em cor de destaque, sobrepondo levemente a linha de cima'
+    - 'DUPLA B: palavra em cursiva branca pequena em cima + palavra-chave sem serifa BOLD grande (≈1,8×) em cor
+       de destaque embaixo (ex.: "perdi" / "10 kg")'
+    - 'PALAVRA GRANDE: uma palavra sem serifa 1,8–2,2× em branco ou cor de destaque, na mesma altura'
+    - 'Cursiva pode ter degradê horizontal cor de destaque → branco ou tom creme da ID'
+    timing: 'A camada grande surge no quadro em que a palavra é dita e fica até o fim da frase; sem pop/escala.'
+  never: 'caixa alta, contorno grosso, caixa/fundo atrás do texto, emoji, karaokê colorido em todas as palavras.'
+
+color:
+  presenter_grade: 'NENHUM — manter a cor natural da câmera. A correção quente medida na referência (Y≈73, R−B≈+26)
+    foi testada e reprovada pelo autor em 15/12/2026; build_master só aplica com --grade warm.'
+  broll_grade: 'Mantém a cor original do clipe (medido R−B ≈ +10, sat 68): só normalizar exposição e pele;
+    nunca aplicar o LUT da pessoa no B-roll.'
+  bw_sequence: 'Sequência P&B de alto contraste permitida quando a frase é sombria/negativa (charlatães, dinheiro sujo).'
+  effects: 'Ocasional vazamento de luz/prisma nas bordas num plano fechado da pessoa (≤ 1 por vídeo). Sem
+    flash branco, sem glitch, sem shake.'
+
+audio:
+  voice: 'Limpa, sem afftdn agressivo; −14 LUFS integrado; sem respiros.'
+  music: 'UMA trilha contínua do 1º ao último quadro, estéreo, 12–16 dB abaixo da voz (medido: lado estéreo
+    −33…−45 dBFS com voz −19 dBFS); instrumental suave (piano, cordas, ambient, lo-fi), andamento 60–130 BPM;
+    pode subir ~4–6 dB nos 15–20 s finais (CTA/clímax) e some com a última palavra (fade 0,5–1,5 s).
+    1 das 11 referências não tem trilha: trilha é padrão, não obrigatória.'
+  sfx: none                       # medido: nenhum transiente nos cortes; corte seco sem whoosh
+
+transitions: 'Somente corte seco. Sem fade, sem zoom de transição, sem flash. Única exceção: o cartão do estudo (layouts.article, blurcard) entra e sai com transição.'
+qa:
+  metrics:
+    speech_nonvoice_fraction_max: 0.06
+    cuts_per_minute: [29, 52]
+    broll_median_s: [0.5, 1.1]
+    presenter_share: [0.45, 0.70]
+    caption_words_per_phrase_max: 4
+    highlights: [4, 8]
+  compare: 'Folha de contato do render ao lado dos quadros do exemplo do formato; conferir legenda (posição/tamanho/aparição
+    por palavra), cartões (tamanho/raio), cor da pessoa e semântica de cada imagem.'
+
+author_rules:   # retornos do autor em vídeos reais (dez/2026) — aplicar sem esperar correção
+- 'Nenhuma transição e nenhum zoom no vídeo: B-roll, gancho e fotos em corte seco, sem punch-in animado nem Ken
+  Burns; o enquadramento aberto/fechado da pessoa muda só em corte seco. Única exceção: o cartão do estudo
+  (layouts.article) entra e sai suave.'
+- 'B-roll: nunca letterbox/faixa horizontal com muito preto; usar cartão arredondado ou fonte vertical/quadrada
+  nítida. Nada quase parado (parece foto). Nunca dois trechos seguidos do mesmo plano (parece corte). Enquadrar a
+  AÇÃO (pessoa inteira na cena), não detalhe vazio. A imagem tem de bater com a frase. Abrir quadros de cada clipe:
+  texto queimado e vídeo de IA (anacronismo, perfis de "história em IA") são reprovados.'
+- 'Pessoa citada = foto/vídeo de perto, nítido e inteiro (nada de palco de longe ou baixa resolução); empresa citada =
+  logo/fachada com a palavra inteira na tela.'
+- 'Legenda e destaque nunca encostam nas bordas (≤ 80 % da largura). Número grande (ex.: "60 %") ~1,35x, branco.
+  Destaque em cor sólida, sem degradê, com sombra difusa (fonte e cor vêm da ID).'
+- 'Fala: retomadas rápidas escapam da transcrição do arquivo inteiro → transcrever por trechos curtos e olhar a
+  energia; nunca cortar a cauda da última palavra de uma fala; respiros entre frases emendadas ≈ 0.'
+- 'Estudos e notícias: usar o PRINT REAL da página (o enviado pela pessoa, quando houver), recortado no título/trecho
+  para ser legível no celular, com o trecho-chave marcado na cor da ID; ~2 s por estudo, entrando e saindo com a
+  frase que o cita. Rejeitados: print girando em 3D (ilegível) e folha plana tipografada.'
+- 'Trilha: instrumental suave ~14–17 dB abaixo da voz, comprimida; clássica (cordas/sinfonia, domínio público)
+  funciona bem. Conferir se ela já entra cheia no 1º segundo.'
+- 'Gancho opcional em tela dividida com divisão difusa (kind "split"): B-roll em cima trocando a cada nome, em corte
+  seco, pessoa embaixo, divisão acima da cabeça com folga; cenas do gancho NOVAS (não repetidas no vídeo), com
+  rostos conhecidos, nítidos e inteiros ou uma montagem rápida de cenas de filme/série (~1 s cada). A pergunta do
+  gancho mantém o "?" no destaque.'
+- 'Por padrão a pessoa pode aparecer mesmo sem olhar para a lente; "só aparecer olhando para a câmera" é opção
+  quando pedida (presenter.gaze_gate).'
+
+# Motor de referência — patterns/f50-lente-cultural-v1/:
+#  1) build_master.py --source <bruto> --segments "[[a,b],...]" --transcript <json> --out <job>/edit/master
+#     corta respiros pela energia do áudio (gap 0.12 s, sobra 0.04 s, bordas suaves até 0.15 s), cor natural.
+#  2) retranscrever master.mov (tools/transcribe.py) e montar edit/plan.json (eventos por palavra + frases + destaques).
+#  3) compose.py <job>/edit/plan.json → renders/draft.mp4 (−14 LUFS, trilha abaixo da voz). O formato do plano está
+#     no cabeçalho de compose.py. Estudo/notícia: evento kind "print" (style padrão "blurcard").

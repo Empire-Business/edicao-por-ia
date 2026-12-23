@@ -405,6 +405,14 @@
       },
       "reference_conflicts": []
     },
+    "official.fbeab0d4c3e4426182f8d9bb25024829": {
+      "code": "F50",
+      "primary_reference": {
+        "path": "examples/reference-library/F50/lente-cultural/reference.mp4",
+        "sha256": "cc5935dfae86deec64c50f1e705189b8e68f79c86dbaf2a4c4b169ffa6e714e6"
+      },
+      "reference_conflicts": []
+    },
     "official.828555e4b6ae4227942f8144762d5ee3": {
       "code": "F51",
       "primary_reference": {
